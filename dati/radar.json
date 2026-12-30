@@ -1,0 +1,985 @@
+{
+ "aggiornato": "2026-12-30T15:00:00.000Z",
+ "giochi": [
+  {
+   "slug": "jbang2004-long-wind",
+   "titolo": "Long Wind",
+   "categoria": "azione",
+   "breve": "Duelli di spada fra steppa al tramonto, bambù sotto la pioggia e lanterne.",
+   "autore": "jbang2004",
+   "url": "https://jbang2004.github.io/long-wind/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus 5.5",
+    "prova": "readme"
+   },
+   "etichette": [
+    "wuxia",
+    "3D",
+    "tre capitoli"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-11-29",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/jbang2004/long-wind",
+   "github": "jbang2004",
+   "stelle": 137,
+   "incorpora": true,
+   "evidenza": 1,
+   "descrizione": [
+    "Un gioco d’azione wuxia in tre capitoli, scritto per intero da Claude Opus 5.5: l’autore racconta di aver dato solo indicazioni.",
+    "WASD per muoverti, clic sinistro per colpire, destro per parare al momento giusto, spazio per schivare."
+   ]
+  },
+  {
+   "slug": "songkeys-little-flock",
+   "titolo": "Little Flock",
+   "categoria": "simulazione",
+   "breve": "Un pascolo tuo, dodici razze di pecore e gli amici in visita.",
+   "autore": "songkeys",
+   "url": "https://sharpherd.song.work",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "6 Astra",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "multigiocatore",
+    "rilassante",
+    "fattoria"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1+",
+   "data": "2026-09-08",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/songkeys/little-flock",
+   "github": "songkeys",
+   "stelle": 16,
+   "incorpora": false,
+   "evidenza": 2
+  },
+  {
+   "slug": "gentleman-programming-mate-o-muerte",
+   "titolo": "Mate o Muerte",
+   "categoria": "azione",
+   "breve": "Spara e corri retrò: dieci livelli e una galassia rimasta senza yerba.",
+   "autore": "Gentleman-Programming",
+   "url": "https://gentleman-programming.github.io/mate-o-muerte/",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "pixel art",
+    "chiptune",
+    "in due"
+   ],
+   "comandi": [
+    "tastiera",
+    "gamepad"
+   ],
+   "giocatori": "1-2",
+   "data": "2026-12-21",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/Gentleman-Programming/mate-o-muerte",
+   "github": "Gentleman-Programming",
+   "stelle": 15,
+   "incorpora": true,
+   "evidenza": 3
+  },
+  {
+   "slug": "starknightt-nine-lives-home",
+   "titolo": "Nine Lives Home",
+   "categoria": "azione",
+   "breve": "Un gatto dimenticato nel trasloco torna a casa per i tetti.",
+   "autore": "StarKnightt",
+   "url": "https://starknightt.github.io/nine-lives-home/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus",
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "platform",
+    "pixel art",
+    "gatti"
+   ],
+   "comandi": [
+    "tastiera"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-25",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/StarKnightt/nine-lives-home",
+   "github": "StarKnightt",
+   "stelle": 3,
+   "incorpora": true,
+   "evidenza": 4
+  },
+  {
+   "slug": "bridge-mind-turbo-kart-rally",
+   "titolo": "Turbo Kart Rally",
+   "categoria": "corse",
+   "breve": "Kart, derapate e oggetti da lanciare, tutto in 3D.",
+   "autore": "bridge-mind",
+   "url": "https://bridge-mind.github.io/turbo-kart-rally/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus 5.5",
+    "prova": "readme"
+   },
+   "etichette": [
+    "kart",
+    "3D",
+    "procedurale"
+   ],
+   "comandi": [
+    "tastiera",
+    "gamepad"
+   ],
+   "giocatori": "1",
+   "data": "2026-09-22",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/bridge-mind/turbo-kart-rally",
+   "github": "bridge-mind",
+   "stelle": 63,
+   "incorpora": true,
+   "evidenza": 5,
+   "descrizione": [
+    "Costruito da cinque agenti Claude Opus 5.5 al lavoro in parallelo, partendo da un solo prompt.",
+    "W o freccia su per accelerare, spazio per derapare, E per usare l’oggetto."
+   ]
+  },
+  {
+   "slug": "billpwchan-sakura-fantasy",
+   "titolo": "Sakura Fantasy",
+   "categoria": "esperimenti",
+   "breve": "In barca lungo una valle giapponese, in quattro stagioni.",
+   "autore": "billpwchan",
+   "url": "https://sakura.billpwchan.art/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "3D",
+    "contemplativo",
+    "musica generativa"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-26",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/billpwchan/sakura-fantasy",
+   "github": "billpwchan",
+   "stelle": 177,
+   "incorpora": false,
+   "evidenza": 6
+  },
+  {
+   "slug": "cnsdqd-dyb-dust-and-debt",
+   "titolo": "Dust & Debt",
+   "categoria": "avventura",
+   "breve": "Taglie, cavalli e tesori nel West. A fine mese c’è il debito.",
+   "autore": "cnsdqd-dyb",
+   "url": "https://cnsdqd-dyb.github.io/dust-and-debt/",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "5.6 Sol",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "western",
+    "sopravvivenza"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-10-12",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/cnsdqd-dyb/dust-and-debt",
+   "github": "cnsdqd-dyb",
+   "stelle": 1,
+   "incorpora": true,
+   "evidenza": 7
+  },
+  {
+   "slug": "billpwchan-neon-zenith",
+   "titolo": "Neon Zenith",
+   "categoria": "corse",
+   "breve": "Un’auto volante dentro una Hong Kong verticale, sotto la pioggia.",
+   "autore": "billpwchan",
+   "url": "https://zenith.billpwchan.art/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "cyberpunk",
+    "3D",
+    "a tempo"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-26",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/billpwchan/neon-zenith",
+   "github": "billpwchan",
+   "stelle": 92,
+   "incorpora": false
+  },
+  {
+   "slug": "danteboiz420-tire-money",
+   "titolo": "Tire Money",
+   "categoria": "corse",
+   "breve": "Derapate da fumetto e un sacco di fumo.",
+   "autore": "DanteboIz420",
+   "url": "https://tire-money.vercel.app",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus 5.6",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "drift",
+    "cel shading",
+    "3D"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-22",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/DanteboIz420/tire-money",
+   "github": "DanteboIz420",
+   "stelle": 4,
+   "incorpora": false
+  },
+  {
+   "slug": "starknightt-wave-ride",
+   "titolo": "Wave Ride",
+   "categoria": "azione",
+   "breve": "Surf dentro un’onda enorme, con i delfini nella parete.",
+   "autore": "StarKnightt",
+   "url": "https://starknightt.github.io/wave-ride/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus",
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "surf",
+    "3D",
+    "tutto codice"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-22",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/StarKnightt/wave-ride",
+   "github": "StarKnightt",
+   "stelle": 21,
+   "incorpora": true
+  },
+  {
+   "slug": "starknightt-mountain-king",
+   "titolo": "Mountain King",
+   "categoria": "azione",
+   "breve": "Una montagna si sveglia, e ce l’ha con te.",
+   "autore": "StarKnightt",
+   "url": "https://starknightt.github.io/mountain-king/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus",
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "boss",
+    "3D",
+    "tutto codice"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-25",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/StarKnightt/mountain-king",
+   "github": "StarKnightt",
+   "stelle": 10,
+   "incorpora": true
+  },
+  {
+   "slug": "starknightt-coast-run",
+   "titolo": "Coast Run",
+   "categoria": "corse",
+   "breve": "Una supercar rossa, la scogliera, un faro al tramonto.",
+   "autore": "StarKnightt",
+   "url": "https://starknightt.github.io/coast-run/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "guida",
+    "3D"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-22",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/StarKnightt/coast-run",
+   "github": "StarKnightt",
+   "stelle": 6,
+   "incorpora": true
+  },
+  {
+   "slug": "makerjackie-yarn-planet",
+   "titolo": "Yarn Planet",
+   "categoria": "esperimenti",
+   "breve": "Cammini su un pianeta piccolo e lasci un filo colorato.",
+   "autore": "makerjackie",
+   "url": "https://yarn.ynot.games/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "contemplativo",
+    "3D",
+    "insieme"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-01",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/makerjackie/yarn-planet",
+   "github": "makerjackie",
+   "stelle": 29,
+   "incorpora": false
+  },
+  {
+   "slug": "krasimirkralev-harvest-hollow",
+   "titolo": "Harvest Hollow",
+   "categoria": "simulazione",
+   "breve": "Una fattoria in due che si modifica esprimendo desideri.",
+   "autore": "KrasimirKralev",
+   "url": "https://krasimirkralev.github.io/harvest-hollow/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "cooperativo",
+    "fattoria",
+    "3D"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1-2",
+   "data": "2026-12-25",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/KrasimirKralev/harvest-hollow",
+   "github": "KrasimirKralev",
+   "stelle": 28,
+   "incorpora": true
+  },
+  {
+   "slug": "tanuu5-nova-lancer",
+   "titolo": "Nova Lancer",
+   "categoria": "azione",
+   "breve": "Sparatutto su binari nello spazio, con musica generata.",
+   "autore": "tanuu5",
+   "url": "https://tanuu5.github.io/nova-lancer/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "sparatutto",
+    "3D",
+    "procedurale"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-11-01",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/tanuu5/nova-lancer",
+   "github": "tanuu5",
+   "stelle": 12,
+   "incorpora": true
+  },
+  {
+   "slug": "nikolaygekht-yacht5dice",
+   "titolo": "Yacht Dice",
+   "categoria": "strategia",
+   "breve": "Cinque dadi, sette avversari con il loro carattere.",
+   "autore": "nikolaygekht",
+   "url": "https://robustagile.com/yacht/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "dadi",
+    "offline",
+    "in due"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1-2",
+   "data": "2026-12-20",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/nikolaygekht/yacht5dice",
+   "github": "nikolaygekht",
+   "stelle": 75,
+   "incorpora": false
+  },
+  {
+   "slug": "datoway-theterminal",
+   "titolo": "The Terminal",
+   "categoria": "simulazione",
+   "breve": "Un porto container vivo da mandare avanti in 3D.",
+   "autore": "Datoway",
+   "url": "https://datoway.github.io/TheTerminal/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": "Opus 5.5",
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "gestionale",
+    "3D"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": null,
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/Datoway/TheTerminal",
+   "github": "Datoway",
+   "stelle": 4,
+   "incorpora": true
+  },
+  {
+   "slug": "hn-cozy-cafe",
+   "titolo": "Cozy Cafe",
+   "categoria": "simulazione",
+   "breve": "Un bar che cresce una tazza alla volta.",
+   "autore": "sawirricardo",
+   "url": "https://cozycafe.sawirstudio.com/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "clicker",
+    "rilassante"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-01-12",
+   "trovato": "2026-12-30",
+   "da": "hn",
+   "punti": 2,
+   "incorpora": false
+  },
+  {
+   "slug": "hn-fruito",
+   "titolo": "Fruito",
+   "categoria": "rompicapo",
+   "breve": "Tre frutti in fila, con mosse contate.",
+   "autore": "sawirricardo",
+   "url": "https://fruito.sawirstudio.com/",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "match 3"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-01-13",
+   "trovato": "2026-12-30",
+   "da": "hn",
+   "punti": 1,
+   "incorpora": false
+  },
+  {
+   "slug": "hn-fishies",
+   "titolo": "Fishies",
+   "categoria": "azione",
+   "breve": "Mangia i pesci più piccoli, evita tutti gli altri.",
+   "autore": "pzxc",
+   "url": "https://gamevibe.us/24-fishies",
+   "modello": {
+    "famiglia": "claude",
+    "versione": null,
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "retro",
+    "un gioco al giorno"
+   ],
+   "comandi": [
+    "tastiera",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-05-07",
+   "trovato": "2026-12-30",
+   "da": "hn",
+   "punti": 2,
+   "incorpora": false
+  },
+  {
+   "slug": "percy507-breakout-web",
+   "titolo": "Neon Breakout",
+   "categoria": "azione",
+   "breve": "Mattoncini al neon, novanta stelle da prendere.",
+   "autore": "percy507",
+   "url": "https://breakout-web-nine.vercel.app",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "5.5",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "breakout",
+    "livelli"
+   ],
+   "comandi": [
+    "mouse",
+    "tastiera",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-11-23",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/percy507/breakout-web",
+   "github": "percy507",
+   "stelle": 1,
+   "incorpora": false
+  },
+  {
+   "slug": "tarntanate-english-game-for-kids",
+   "titolo": "WordQuest",
+   "categoria": "rompicapo",
+   "breve": "Parole inglesi da scrivere bene per sbloccare mondi.",
+   "autore": "tarntanate",
+   "url": "https://tarntanate.github.io/English-Game-For-Kids/",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "5.6 Sol",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "per bambini",
+    "inglese"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-08-14",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/tarntanate/English-Game-For-Kids",
+   "github": "tarntanate",
+   "stelle": 2,
+   "incorpora": true
+  },
+  {
+   "slug": "nambule-audiomemory",
+   "titolo": "Audio Memory",
+   "categoria": "rompicapo",
+   "breve": "Il memory con le orecchie: le coppie sono suoni.",
+   "autore": "nambule",
+   "url": "https://audiomemory.vercel.app",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "5",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "memoria",
+    "con l’audio"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2025-08-17",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/nambule/audiomemory",
+   "github": "nambule",
+   "stelle": 1,
+   "incorpora": false
+  },
+  {
+   "slug": "ashp15205-ash-in-shibuya",
+   "titolo": "Ash in Shibuya",
+   "categoria": "avventura",
+   "breve": "Shibuya di notte, ricostruita dalle mappe vere.",
+   "autore": "ashp15205",
+   "url": "https://ash-in-shibuya.vercel.app/",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "Astra",
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "mondo aperto",
+    "Tokyo",
+    "3D"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-30",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/ashp15205/ash-in-shibuya",
+   "github": "ashp15205",
+   "stelle": 3,
+   "incorpora": false
+  },
+  {
+   "slug": "souranyp-stack-solar-drift",
+   "titolo": "Solar Drift",
+   "categoria": "corse",
+   "breve": "Moto a levitazione fra le dune.",
+   "autore": "souranyp-stack",
+   "url": "https://souranyp-stack.github.io/solar-drift/",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "Astra",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "3D",
+    "velocità"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-11-23",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/souranyp-stack/solar-drift",
+   "github": "souranyp-stack",
+   "stelle": 2,
+   "incorpora": true
+  },
+  {
+   "slug": "river031167-alt-windbell-harbour",
+   "titolo": "Windbell Harbour",
+   "categoria": "esperimenti",
+   "breve": "Una barchetta dentro una sfera di vetro che ricorda il tuo ritmo.",
+   "autore": "river031167-alt",
+   "url": "https://river031167-alt.github.io/windbell-harbour/",
+   "modello": {
+    "famiglia": "gpt",
+    "versione": "Astra",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "musicale",
+    "3D"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-29",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/river031167-alt/windbell-harbour",
+   "github": "river031167-alt",
+   "stelle": 1,
+   "incorpora": true
+  },
+  {
+   "slug": "starknightt-vibe-shooter",
+   "titolo": "Vibe Shooter",
+   "categoria": "azione",
+   "breve": "Un’astronave, una griglia, nemici da ogni lato.",
+   "autore": "StarKnightt",
+   "url": "https://vibeshooter.netlify.app/",
+   "modello": {
+    "famiglia": "gemini",
+    "versione": "3",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "sparatutto",
+    "potenziamenti"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2025-11-21",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/StarKnightt/vibe-shooter",
+   "github": "StarKnightt",
+   "stelle": 1,
+   "incorpora": false
+  },
+  {
+   "slug": "adrianzhangx-paw-calculator",
+   "titolo": "Paw Calculator",
+   "categoria": "rompicapo",
+   "breve": "Quante zampe ci sono sul tavolo? Hai pochi secondi.",
+   "autore": "AdrianZhangX",
+   "url": "https://adrianzhangx.github.io/paw-calculator/",
+   "modello": {
+    "famiglia": "grok",
+    "versione": null,
+    "prova": "argomenti"
+   },
+   "etichette": [
+    "matematica",
+    "animali"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": "2026-12-06",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/AdrianZhangX/paw-calculator",
+   "github": "AdrianZhangX",
+   "stelle": 0,
+   "incorpora": true
+  },
+  {
+   "slug": "kitadamian-quantum-ai-arena",
+   "titolo": "Quantum AI Arena",
+   "categoria": "azione",
+   "breve": "Un’arena minima, sopravvivi più che puoi.",
+   "autore": "kitadamian",
+   "url": "https://kitadamian.github.io/quantum-ai-arena/",
+   "modello": {
+    "famiglia": "grok",
+    "versione": null,
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "arena"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": "2026-01-29",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/kitadamian/quantum-ai-arena",
+   "github": "kitadamian",
+   "stelle": 0,
+   "incorpora": true
+  },
+  {
+   "slug": "zmactep-seeking-the-deep",
+   "titolo": "Seeking the Deep",
+   "categoria": "strategia",
+   "breve": "Roguelite a turni sott’acqua, nato da un solo prompt.",
+   "autore": "zmactep",
+   "url": "https://zmactep.github.io/seeking-the-deep/",
+   "modello": {
+    "famiglia": "deepseek",
+    "versione": "V4 Pro",
+    "prova": "descrizione"
+   },
+   "etichette": [
+    "roguelite",
+    "a turni"
+   ],
+   "comandi": [
+    "tastiera"
+   ],
+   "giocatori": "1",
+   "data": "2026-06-02",
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/zmactep/seeking-the-deep",
+   "github": "zmactep",
+   "stelle": 0,
+   "incorpora": true
+  },
+  {
+   "slug": "markets-star-crusade",
+   "titolo": "Star Crusade",
+   "categoria": "azione",
+   "breve": "Alieni che scendono, tu che sali di punteggio.",
+   "autore": "markets",
+   "url": "https://star-crusade.netlify.app",
+   "modello": {
+    "famiglia": "ignoto",
+    "versione": null,
+    "prova": null
+   },
+   "etichette": [
+    "retro",
+    "sparatutto"
+   ],
+   "comandi": [
+    "tastiera"
+   ],
+   "giocatori": "1",
+   "data": null,
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/markets/star-crusade",
+   "github": "markets",
+   "stelle": 9,
+   "incorpora": false
+  },
+  {
+   "slug": "denisbondare-haldane-4",
+   "titolo": "Haldane-4",
+   "categoria": "avventura",
+   "breve": "Orrore ASCII nelle profondità dell’oceano australe.",
+   "autore": "denisbondare",
+   "url": "https://haldane4.denisbondare.com",
+   "modello": {
+    "famiglia": "ignoto",
+    "versione": null,
+    "prova": null
+   },
+   "etichette": [
+    "horror",
+    "ASCII",
+    "cuffie"
+   ],
+   "comandi": [
+    "tastiera",
+    "mouse"
+   ],
+   "giocatori": "1",
+   "data": null,
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/denisbondare/haldane-4",
+   "github": "denisbondare",
+   "stelle": 3,
+   "incorpora": false
+  },
+  {
+   "slug": "alliterhorst-neon-vanguard",
+   "titolo": "Neon Vanguard",
+   "categoria": "azione",
+   "breve": "Sparatutto verticale fra gli asteroidi, fuoco automatico.",
+   "autore": "alliterhorst",
+   "url": "https://alliterhorst.github.io/neon-vanguard/",
+   "modello": {
+    "famiglia": "ignoto",
+    "versione": null,
+    "prova": null
+   },
+   "etichette": [
+    "bullet hell",
+    "retro"
+   ],
+   "comandi": [
+    "mouse",
+    "tocco"
+   ],
+   "giocatori": "1",
+   "data": null,
+   "trovato": "2026-12-30",
+   "da": "github",
+   "codice": "https://github.com/alliterhorst/neon-vanguard",
+   "github": "alliterhorst",
+   "stelle": 2,
+   "incorpora": true
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "titolo": "Muschio",
+  "categoria": "esperimenti",
+  "breve": "Un giardino notturno che suona da solo.",
+  "descrizione": [
+    "Tocca la terra e cresce qualcosa: una felce, un fungo, un albero, un soffione. Ogni pianta è una nota. Una lucciola attraversa il giardino e le suona tutte, da sinistra a destra, quindi dove semini è già una melodia.",
+    "Non ci sono punti, tempo o modi di sbagliare. Con il dito fai vento, e i soffioni se ne vanno."
+  ],
+  "istruzioni": [
+    [
+      "Tocca la terra",
+      "Semini"
+    ],
+    [
+      "Trascina",
+      "Fai vento"
+    ],
+    [
+      "Ascolta",
+      "La lucciola suona il giardino"
+    ]
+  ],
+  "etichette": [
+    "senza punti",
+    "musica",
+    "generativo"
+  ],
+  "durata": 10,
+  "giocatori": "1",
+  "comandi": [
+    "tocco",
+    "mouse"
+  ],
+  "autore": "gabrielevierti",
+  "modello": "Claude Opus 5.6",
+  "data": "2026-12-29",
+  "colore": "#8cc48a",
+  "prompt": "Giardino notturno interattivo, senza obiettivi. A ogni tocco cresce una pianta procedurale scelta fra cinque (albero ramificato, felce, funghi, soffione, campanule), con profondità data dall'altezza del tocco. La posizione orizzontale decide la nota su una scala pentatonica. Una lucciola attraversa lo schermo ogni nove secondi e suona le piante che incontra. Trascinare crea vento che piega gli steli e fa volare i semi.",
+  "copertinaMs": 3600
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ultimo treno</title>
+<body>
+<script src="../_kit/kit.js"></script>
+<style>
+  .pagina{position:fixed;inset:auto 0 0;padding:20px max(20px,calc(50vw - 380px)) max(20px,env(safe-area-inset-bottom));background:#f3e3cd;color:#33202c;max-height:62%;overflow:auto;box-shadow:0 -6px 0 #b8543f}
+  .pagina p{font-size:clamp(16px,2.3vmin,19px);line-height:1.5;margin-bottom:10px;max-width:62ch;user-select:text;-webkit-user-select:text}
+  .pagina div{display:grid;gap:8px;margin-top:14px}
+  .pagina button{min-height:46px;text-align:left;border:0;border-radius:12px;padding:10px 16px;background:#33202c;color:#f3e3cd;font:600 16px/1.3 Onest,sans-serif;cursor:pointer}
+  .pagina button:hover{background:#b8543f}
+  .pagina button:focus-visible{outline-color:#b8543f}
+  @media(min-width:700px){.pagina div{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+</style>
+<script>
+const { tra, caso, mischia } = Kit;
+const K = Kit({
+  titolo: 'Ultimo treno',
+  testo: 'Regionale delle 23:48. Una carrozza vuota, un cappotto che non è di nessuno. Una storia breve, quattro finali.',
+  tasto: 'Sali',
+  colori: { fondo: '#2b2140', testo: '#f8e8d0', tasto: '#ef7f5a', tastoTesto: '#2b1220' },
+});
+// fuori: cosa scorre dal finestrino. chi: chi siede di fronte.
+const S = {
+  inizio: { fuori: 'citta', chi: 'cappotto', t: ['Il regionale delle 23:48 parte con te solo dentro. Le porte si chiudono con un sospiro.', 'Sul sedile di fronte c’è un cappotto. Piegato bene, come lo piega chi torna subito.'], s: [['Frugare nelle tasche', 'tasche'], ['Lasciarlo stare e guardare fuori', 'fuori']] },
+  tasche: { fuori: 'citta', chi: 'cappotto', prendi: 'biglietto', t: ['Una caramella all’anice, un bottone, un biglietto per questo treno. La data è quella di domani.', 'Dietro, a matita: «Non scendere a Lavinara».'], s: [['Tenere il biglietto e cercare il controllore', 'corridoio'], ['Rimettere tutto a posto', 'fuori']] },
+  fuori: { fuori: 'campagna', chi: 'cappotto', t: ['Finiscono i lampioni, cominciano i campi. Nel vetro vedi la carrozza riflessa: tu, il sedile, il cappotto.', 'Solo che nel riflesso qualcuno lo indossa.'], s: [['Voltarti di scatto', 'bambina'], ['Parlare al riflesso', 'riflesso']] },
+  riflesso: { fuori: 'campagna', chi: 'uomo', t: ['«Finalmente» dice l’uomo nel vetro. Muove la bocca un attimo dopo la voce. «Di solito ci mettono tre viaggi a guardare fuori.»', '«Alla prossima fermata si aprirà la porta. Sembrerà casa tua. Io ci sono sceso.»'], s: [['Chiedergli come si torna indietro', 'consiglio'], ['Chiedergli di chi è il cappotto', 'dichi']] },
+  consiglio: { fuori: 'galleria', chi: 'uomo', prendi: 'freno', t: ['«C’è una maniglia rossa. Tutti la guardano, nessuno la tira, perché c’è scritto che è un abuso.»', 'Il treno entra in galleria. Quando la luce torna, nel vetro ci sei solo tu.'], s: [['Andare verso la maniglia rossa', 'maniglia'], ['Aspettare la fermata', 'lavinara']] },
+  dichi: { fuori: 'galleria', chi: 'uomo', t: ['«Di chi scende» dice. «È caldo. È la cosa peggiore: è proprio caldo.»', 'Galleria. Buio. Quando torna la luce il cappotto è sul sedile accanto al tuo.'], s: [['Metterselo', 'indossi'], ['Alzarsi e camminare', 'corridoio']] },
+  bambina: { fuori: 'campagna', chi: 'bambina', t: ['Sul sedile c’è una bambina, con il cappotto che le arriva ai piedi. Mangia una caramella all’anice.', '«Il mio papà è andato a chiedere quando arriviamo» dice. «Tanto tempo fa.»'], s: [['Offrirti di cercarlo', 'cerca'], ['Chiederle dove scende', 'dove']] },
+  dove: { fuori: 'mare', chi: 'bambina', t: ['«Al mare» dice, come se fosse ovvio. Fuori, dove dovevano esserci i campi, c’è acqua nera e una fila di luci lontane.', '«Se resti fino in fondo si vede. Ma tutti scendono prima.»'], s: [['Restare seduto con lei', 'restare'], ['Andare a cercare suo padre', 'cerca']] },
+  cerca: { fuori: 'galleria', chi: 'vuoto', t: ['Attraversi una carrozza, poi un’altra, poi un’altra ancora. Il treno ne aveva quattro. Ne hai contate undici.', 'In fondo c’è un berretto da controllore appeso a un gancio, e sotto un registro aperto.'], s: [['Leggere il registro', 'registro'], ['Mettersi il berretto', 'berretto']] },
+  corridoio: { fuori: 'campagna', chi: 'vuoto', t: ['Il corridoio è più lungo di quanto dovrebbe. Le luci si accendono un metro davanti a te e si spengono un metro dietro.', 'Trovi il gabbiotto del controllore. Vuoto. Una tazza di caffè che fuma ancora, un registro, una maniglia rossa.'], s: [['Leggere il registro', 'registro'], ['Guardare la maniglia rossa', 'maniglia']] },
+  registro: { fuori: 'neve', chi: 'vuoto', t: ['Una riga per ogni notte, ogni riga una calligrafia diversa. «Un passeggero. Sceso a Lavinara.» «Un passeggero. Sceso a Lavinara.»', 'L’ultima riga è di stanotte. C’è già scritto «Un passeggero». Il resto è bianco, e la penna è lì.'], s: [['Scrivere «Sceso a Lavinara»', 'lavinara'], ['Scrivere «Arrivato al capolinea»', 'restare'], ['Mettersi il berretto appeso lì accanto', 'berretto']] },
+  maniglia: { fuori: 'neve', chi: 'vuoto', t: ['È più piccola di come la ricordavi, e fredda. «Ogni abuso sarà punito», dice la targa.', 'Il treno rallenta da solo. L’altoparlante gracchia: «Prossima fermata, Lavinara». La voce è la tua.'], s: [['Tirare la maniglia', 'F_freno'], ['Lasciarla, e avvicinarti alla porta', 'lavinara']] },
+  indossi: { fuori: 'stazione', chi: 'vuoto', t: ['È caldo, come diceva. Nella tasca interna senti il biglietto: adesso la data è giusta.', 'Il treno si ferma. Sulla banchina il cartello dice Lavinara. C’è una finestra accesa, ed è la tua cucina.'], s: [['Scendere', 'F_lavinara'], ['Toglierti il cappotto e restare', 'restare']] },
+  lavinara: { fuori: 'stazione', chi: 'cappotto', t: ['Lavinara è una banchina e un lampione. Sotto il lampione c’è la porta di casa tua, socchiusa, con la luce della cucina.', 'Qualcuno, dentro, sta apparecchiando per due.'], s: [['Scendere', 'F_lavinara'], ['Restare sul treno', 'restare', 'biglietto'], ['Restare, e chiudere gli occhi', 'restare', '!biglietto']] },
+  restare: { fuori: 'mare', chi: 'bambina', t: ['Le porte si chiudono. La luce della cucina scivola via, e fa più male di quanto pensassi.', 'La bambina con il cappotto si siede accanto a te e ti offre l’ultima caramella. «Manca poco» dice.'], s: [['Prenderla', 'F_mare'], ['Dirle che andrai a chiedere quando arrivate', 'berretto']] },
+  berretto: { fuori: 'neve', chi: 'vuoto', t: ['Il berretto è della tua misura. Appena lo metti sai gli orari: di questa linea, delle altre, di quelle che hanno chiuso.', 'Dalla prima carrozza arriva un rumore di porte. È salito qualcuno.'], s: [['Andare ad accoglierlo', 'F_controllore'], ['Toglierlo e tornare indietro', 'maniglia']] },
+  F_freno: { fine: 'Abuso', fuori: 'neve', chi: 'vuoto', t: ['Il treno urla, si piega, si ferma. Silenzio. Una porta si apre su un campo di neve e una strada che riconosci: sono sei chilometri da casa.', 'Li fai a piedi. Quando arrivi, la cucina è spenta e fa freddo. È la cosa più bella che tu abbia mai visto.'] },
+  F_lavinara: { fine: 'Lavinara', fuori: 'stazione', chi: 'cappotto', t: ['La cucina profuma di brodo. Ti siedi. Di fronte a te c’è un posto apparecchiato, e non arriva nessuno.', 'Fuori passa un treno. Al finestrino c’è uno che guarda, e sul sedile di fronte a lui un cappotto piegato bene.'] },
+  F_mare: { fine: 'Capolinea', fuori: 'alba', chi: 'bambina', t: ['Sa di anice e di sale. Il treno rallenta come si rallenta alla fine di una discesa, e dal finestrino entra la luce.', 'Il capolinea è una spiaggia. Sulla banchina c’è un uomo senza cappotto che guarda l’orologio. La bambina è già corsa giù.'] },
+  F_controllore: { fine: 'In servizio', fuori: 'citta', chi: 'uomo', t: ['È uno come te, con la faccia stanca e le scarpe bagnate. Si è seduto davanti al cappotto e fa finta di non guardarlo.', '«Biglietto» dici. Poi, piano, perché il regolamento non lo vieta: «Guardi fuori, ogni tanto».'] },
+};
+let nodo = 'inizio', zaino, vista = 'citta', prima = 'citta', mix = 1, corsa = 0, botT = 0, fermo = 1;
+const pagina = document.createElement('div'); pagina.className = 'pagina'; pagina.hidden = true; document.body.append(pagina);
+const rnd = caso(11), R = Array.from({ length: 80 }, rnd);
+
+function vai(id) {
+  const n = S[id]; nodo = id; if (n.prendi) zaino.add(n.prendi); if (n.fuori !== vista) { prima = vista; vista = n.fuori; mix = 0; }
+  K.nota(196, 0.9, 'sine', 0.07); K.nota(294, 0.7, 'sine', 0.05, 0.12);
+  pagina.innerHTML = n.t.map((p) => `<p>${p}</p>`).join('') + '<div></div>'; const box = pagina.lastElementChild, metti = (s, fn) => { const b = document.createElement('button'); b.textContent = s; b.onclick = fn; box.append(b); return b; };
+  if (n.fine) {
+    const visti = new Set(K.ricorda('finali') || []), nuovo = !visti.has(id); visti.add(id); K.ricorda('finali', [...visti]); K.ricorda('record', visti.size);
+    if (parent !== window) parent.postMessage({ gettone: 1, id: K.id, tipo: 'punteggio', valore: visti.size, record: visti.size, unita: visti.size === 1 ? 'finale su 4' : 'finali su 4' }, '*');
+    const p = document.createElement('p'); p.innerHTML = `<b style="font:400 26px/1.2 Bagel,sans-serif;color:#b8543f">Finale: ${n.fine}</b><br>${nuovo ? 'Nuovo. ' : 'Già visto. '}${visti.size === 1 ? "1 finale trovato" : visti.size + " finali trovati"} su 4.`; box.before(p); metti('Riprendi l’ultimo treno', () => { zaino = new Set(); vai('inizio'); });
+  } else for (const [s, dove, se] of n.s) if (!se || (se[0] === '!' ? !zaino.has(se.slice(1)) : zaino.has(se))) metti(s, () => vai(dove));
+  pagina.hidden = K.bot; pagina.scrollTop = 0; box.querySelector('button').focus({ preventScroll: true });
+}
+
+const CIELI = { citta: ['#2b2552', '#b05a6e', '#f2a071'], campagna: ['#1f2a50', '#4d5b8c', '#a98fb0'], mare: ['#142c4c', '#2f6a80', '#7fb3a9'], galleria: ['#120d1c', '#120d1c', '#1b1428'], neve: ['#3b4a72', '#8c9cc0', '#d9dbe6'], stazione: ['#251c40', '#4a3560', '#855a78'], alba: ['#5fa9b8', '#ffc39a', '#ffe6b0'] };
+function paesaggio(c, nome, w, h) {
+  const g = c.createLinearGradient(0, 0, 0, h); CIELI[nome].forEach((k, i) => g.addColorStop(i / 2, k)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const giro = (passo, v, fn) => { const o = corsa * v; for (let i = Math.floor(o / passo) - 1; i < (o + w) / passo + 1; i++) fn(i * passo - o, R[((i % 80) + 80) % 80], R[(((i * 7) % 80) + 80) % 80]); };
+  if (nome === 'galleria') { c.fillStyle = '#ffcf7a'; giro(520, 2.6, (x) => { c.globalAlpha = 0.9; c.fillRect(x, h * 0.2, 90, 5); c.globalAlpha = 0.12; c.beginPath(); c.ellipse(x + 45, h * 0.2, 150, 90, 0, 0, 7); c.fill(); }); c.globalAlpha = 1; return; }
+  if (nome !== 'alba') { c.fillStyle = '#fff2d4'; for (let i = 0; i < 46; i++) { c.globalAlpha = 0.2 + R[i] * 0.6; c.fillRect(R[i] * w, R[(i * 3) % 80] * h * 0.5, 2, 2); } c.globalAlpha = 1; c.fillStyle = '#fbe9c0'; c.beginPath(); c.arc(w * 0.78, h * 0.2, h * 0.075, 0, 7); c.fill(); }
+  if (nome === 'citta') { giro(74, 0.25, (x, a) => { c.fillStyle = '#4b3560'; c.fillRect(x, h * (0.72 - a * 0.3), 66, h); }); giro(112, 0.75, (x, a, b) => { const y = h * (0.74 - b * 0.4); c.fillStyle = '#2a1d3e'; c.fillRect(x, y, 98, h); c.fillStyle = '#ffcf7a'; for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) if (R[(i * 5 + j * 11 + ((a * 80) | 0)) % 80] > 0.56) c.fillRect(x + 13 + i * 20, y + 15 + j * 24, 11, 14); }); giro(330, 2.2, (x) => { c.fillStyle = '#160e24'; c.fillRect(x, h * 0.34, 7, h); c.fillRect(x, h * 0.34, 38, 5); c.fillStyle = '#ffe3a0'; c.beginPath(); c.arc(x + 38, h * 0.36, 8, 0, 7); c.fill(); }); }
+  if (nome === 'campagna' || nome === 'neve') {
+    const N = nome === 'neve', monte = (y, a, v, k) => { c.fillStyle = k; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w + 14; x += 14) { const u = x + corsa * v; c.lineTo(x, h * y + Math.sin(u * 0.006) * a * h + Math.sin(u * 0.015) * a * 0.35 * h); } c.lineTo(w, h); c.fill(); };
+    monte(0.62, 0.08, 0.12, N ? '#a7b2d0' : '#3c4576'); monte(0.72, 0.05, 0.35, N ? '#c9d0e4' : '#2d3a5e'); monte(0.84, 0.03, 0.8, N ? '#eef0f7' : '#1f2b48');
+    giro(170, 1, (x, a, b) => { const y = h * 0.9, s = h * (0.12 + a * 0.16); c.fillStyle = N ? '#5b6a94' : '#16203a'; if (N) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x, y - s * (1.2 - i * 0.28)); c.lineTo(x + s * (0.2 + i * 0.1), y - s * (0.75 - i * 0.3)); c.lineTo(x - s * (0.2 + i * 0.1), y - s * (0.75 - i * 0.3)); c.fill(); } else { c.fillRect(x - 3, y - s * 0.6, 6, s); c.beginPath(); c.ellipse(x, y - s * 0.8, s * 0.3, s * 0.52, 0, 0, 7); c.fill(); } if (b > 0.82) { c.fillStyle = N ? '#4c5880' : '#131a30'; c.fillRect(x + 60, y - 34, 54, 60); c.beginPath(); c.moveTo(x + 52, y - 34); c.lineTo(x + 87, y - 62); c.lineTo(x + 122, y - 34); c.fill(); c.fillStyle = '#ffcf7a'; c.fillRect(x + 80, y - 22, 13, 15); } });
+    if (N) { c.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { const x = (((R[i] * w * 1.4 - corsa * (0.7 + R[(i * 3) % 80]) * 0.5) % (w * 1.1)) + w * 1.1) % (w * 1.1), y = (R[(i * 7) % 80] * h + K.t * (30 + R[i] * 50)) % h; c.beginPath(); c.arc(x, y, 1.4 + R[i] * 2.4, 0, 7); c.fill(); } }
+  }
+  if (nome === 'mare' || nome === 'alba') {
+    const A = nome === 'alba'; if (A) { c.fillStyle = '#fff3cf'; c.beginPath(); c.arc(w * 0.56, h * 0.6, h * 0.17, 0, 7); c.fill(); } c.fillStyle = A ? '#4fa3a8' : '#143a55'; c.fillRect(0, h * 0.6, w, h); c.fillStyle = A ? '#fff1c8' : '#f6e3b0'; for (let i = 0; i < 26; i++) { const y = h * (0.62 + i * 0.013), l = (A ? 90 : 34) * (1 - i / 34) * (0.5 + 0.5 * Math.sin(K.t * 2 + i * 2)); c.globalAlpha = 0.7; c.fillRect(w * (A ? 0.56 : 0.78) - l, y, l * 2, 2.4); } c.globalAlpha = 1;
+    if (!A) giro(150, 0.1, (x, a) => { c.fillStyle = '#ffd98a'; c.beginPath(); c.arc(x + a * 90, h * 0.6, 3, 0, 7); c.fill(); }); giro(260, 1.6, (x, a) => { c.fillStyle = A ? '#c98a5e' : '#0c2236'; c.beginPath(); c.ellipse(x, h * 0.99, 130 + a * 70, h * 0.09, 0, 0, 7); c.fill(); });
+  }
+  if (nome === 'stazione') { c.fillStyle = '#1a1230'; c.fillRect(0, h * 0.82, w, h); c.fillStyle = '#e8c06a'; c.fillRect(0, h * 0.82, w, 5); const x = w * 0.5; const l = c.createRadialGradient(x, h * 0.32, 4, x, h * 0.5, h * 0.55); l.addColorStop(0, 'rgba(255,214,130,.65)'); l.addColorStop(1, 'rgba(255,214,130,0)'); c.fillStyle = l; c.fillRect(0, 0, w, h); c.fillStyle = '#140d24'; c.fillRect(x - 4, h * 0.3, 8, h * 0.52); c.fillStyle = '#ffe9b0'; c.beginPath(); c.arc(x, h * 0.3, 13, 0, 7); c.fill(); c.fillStyle = '#4a2c44'; c.fillRect(x + w * 0.09, h * 0.42, w * 0.12, h * 0.4); c.fillStyle = '#ffcf7a'; c.beginPath(); c.moveTo(x + w * 0.1, h * 0.45); c.lineTo(x + w * 0.165, h * 0.47); c.lineTo(x + w * 0.165, h * 0.82); c.lineTo(x + w * 0.1, h * 0.82); c.fill(); c.fillStyle = '#f3e3cd'; c.beginPath(); c.roundRect(x - w * 0.24, h * 0.36, w * 0.17, h * 0.1, 5); c.fill(); c.fillStyle = '#33202c'; c.textAlign = 'center'; c.font = `400 ${Math.min(w * 0.03, h * 0.07)}px Bagel, sans-serif`; c.fillText('Lavinara', x - w * 0.155, h * 0.432); }
+}
+K.gioco({
+  inizia() { zaino = new Set(); vai('inizio'); },
+  passo(dt) {
+    fermo = tra(fermo, vista === 'stazione' ? 0 : nodo === 'F_freno' ? 0 : vista === 'alba' ? 0.12 : 1, 1 - Math.pow(0.25, dt)); corsa += 250 * fermo * dt; mix = Math.min(1, mix + dt * 1.1);
+    if (K.bot && (botT += dt) > 3.6) { botT = 0; const l = ['campagna', 'mare', 'neve', 'citta']; prima = vista; vista = l[(l.indexOf(vista) + 1) % 4]; mix = 0; }
+    if (!K.bot && K.ac && Math.floor(corsa / 180) !== Math.floor((corsa - 250 * fermo * dt) / 180)) { K.soffio(0.06, 240, 0.12); K.soffio(0.05, 200, 0.09, 0.11); }
+    K.hud('', '');
+  },
+  disegna(c) {
+    const { W, H, t } = K, alt = K.bot ? H : H - Math.min(pagina.offsetHeight, H * 0.62), chi = K.bot ? 'cappotto' : S[nodo].chi, vib = Math.sin(t * 13) * fermo * 1.1, m = Math.min(W * 0.07, 54), fw = W - m * 2, fh = alt * 0.7, fy = alt * 0.09;
+    c.fillStyle = '#7d3b3c'; c.fillRect(0, 0, W, H); c.fillStyle = '#93484a'; for (let x = 0; x < W; x += 46) c.fillRect(x, 0, 23, H);
+    c.save(); c.translate(0, vib); c.fillStyle = '#d8b98c'; c.beginPath(); c.roundRect(m - 15, fy - 15, fw + 30, fh + 30, 34); c.fill(); c.fillStyle = '#a57f55'; c.beginPath(); c.roundRect(m - 6, fy - 6, fw + 12, fh + 12, 26); c.fill();
+    c.save(); c.beginPath(); c.roundRect(m, fy, fw, fh, 22); c.clip(); c.translate(m, fy); if (mix < 1) paesaggio(c, prima, fw, fh); c.globalAlpha = mix; if (mix > 0) { if (mix < 1) { c.beginPath(); c.rect(fw * (1 - mix), 0, fw, fh); c.clip(); } c.globalAlpha = 1; paesaggio(c, vista, fw, fh); }
+    c.fillStyle = 'rgba(255,240,215,.07)'; c.beginPath(); c.moveTo(fw * 0.1, 0); c.lineTo(fw * 0.3, 0); c.lineTo(fw * 0.12, fh); c.lineTo(-fw * 0.08, fh); c.fill(); c.restore();
+    c.fillStyle = '#a57f55'; c.fillRect(m, fy + fh * 0.23, fw, 7); c.restore();
+    // sedile e passeggero
+    const s = Math.min(alt * 0.62, W * 0.62), sx = W * 0.27, sy = alt; c.save(); c.translate(sx, sy); c.fillStyle = '#1f4f57'; c.beginPath(); c.roundRect(-s * 0.36, -s * 0.76, s * 0.72, s, s * 0.1); c.fill(); c.fillStyle = '#2b6a70'; c.beginPath(); c.roundRect(-s * 0.31, -s * 0.71, s * 0.62, s * 0.5, s * 0.07); c.fill(); c.fillStyle = '#f3e3cd'; c.beginPath(); c.roundRect(-s * 0.2, -s * 0.76, s * 0.4, s * 0.15, s * 0.03); c.fill(); c.fillStyle = '#37808a'; c.beginPath(); c.roundRect(-s * 0.4, -s * 0.2, s * 0.8, s * 0.3, s * 0.08); c.fill();
+    c.translate(0, vib * 0.8); const cap = '#c8843f', cap2 = '#a5662c';
+    if (chi === 'cappotto') { c.fillStyle = cap; c.beginPath(); c.moveTo(-s * 0.2, -s * 0.18); c.lineTo(-s * 0.17, -s * 0.48); c.quadraticCurveTo(0, -s * 0.56, s * 0.17, -s * 0.48); c.lineTo(s * 0.21, -s * 0.18); c.fill(); c.fillStyle = cap2; c.beginPath(); c.moveTo(-s * 0.09, -s * 0.52); c.lineTo(0, -s * 0.34); c.lineTo(s * 0.09, -s * 0.52); c.lineTo(s * 0.13, -s * 0.46); c.lineTo(0, -s * 0.26); c.lineTo(-s * 0.13, -s * 0.46); c.fill(); c.fillStyle = cap2; c.beginPath(); c.roundRect(-s * 0.23, -s * 0.22, s * 0.46, s * 0.09, s * 0.03); c.fill(); c.fillStyle = '#33202c'; for (const y of [0.31, 0.25]) { c.beginPath(); c.arc(s * 0.035, -s * y, s * 0.011, 0, 7); c.fill(); } }
+    if (chi === 'uomo' || chi === 'bambina') { const k = chi === 'uomo' ? 1 : 0.7; c.scale(k, k); const y = chi === 'uomo' ? 0 : s * 0.06; c.translate(0, y); c.globalAlpha = chi === 'uomo' && S[nodo].fuori !== 'citta' ? 0.72 : 1; c.fillStyle = cap; c.beginPath(); c.moveTo(-s * 0.26, s * 0.05); c.lineTo(-s * 0.2, -s * 0.42); c.quadraticCurveTo(0, -s * 0.54, s * 0.2, -s * 0.42); c.lineTo(s * 0.26, s * 0.05); c.fill(); c.fillStyle = chi === 'uomo' ? '#e9b994' : '#f2c6a2'; c.beginPath(); c.ellipse(0, -s * 0.62, s * 0.115, s * 0.135, 0, 0, 7); c.fill(); c.fillStyle = chi === 'uomo' ? '#4b3a46' : '#7a3b2b'; c.beginPath(); c.arc(0, -s * 0.67, s * 0.125, Math.PI, 0); c.fill(); if (chi === 'bambina') { for (const l of [-1, 1]) { c.beginPath(); c.ellipse(l * s * 0.15, -s * 0.6, s * 0.045, s * 0.09, l * 0.3, 0, 7); c.fill(); } } c.fillStyle = cap2; c.beginPath(); c.moveTo(-s * 0.11, -s * 0.49); c.lineTo(0, -s * 0.33); c.lineTo(s * 0.11, -s * 0.49); c.lineTo(s * 0.15, -s * 0.42); c.lineTo(0, -s * 0.22); c.lineTo(-s * 0.15, -s * 0.42); c.fill(); c.fillStyle = '#33202c'; const b = Math.sin(t * 0.9) > 0.985 ? 0.15 : 1; c.beginPath(); c.ellipse(-s * 0.04, -s * 0.615, s * 0.012, s * 0.016 * b, 0, 0, 7); c.ellipse(s * 0.05, -s * 0.615, s * 0.012, s * 0.016 * b, 0, 0, 7); c.fill(); c.globalAlpha = 1; }
+    c.restore();
+    // luce della lampada
+    const lu = c.createRadialGradient(W * 0.5, 0, 10, W * 0.5, 0, alt); lu.addColorStop(0, 'rgba(255,221,150,.26)'); lu.addColorStop(1, 'rgba(40,10,40,.28)'); c.fillStyle = lu; c.fillRect(0, 0, W, alt);
+  },
+});
+</script>

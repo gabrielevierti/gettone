@@ -1,0 +1,40 @@
+{
+  "titolo": "Faro",
+  "categoria": "simulazione",
+  "breve": "Hai una sola luce e troppe navi.",
+  "descrizione": [
+    "Al buio le navi vanno dritte, e dritto vuol dire sugli scogli. Quando le illumini vedono la costa e trovano da sole la strada per il porto. Tu puoi guardare in una direzione sola.",
+    "All'inizio basta seguirle una a una. Poi ne arrivano tre insieme da tre lati, e devi decidere chi aspetta."
+  ],
+  "istruzioni": [
+    [
+      "Trascina o muovi il mouse",
+      "Punta la luce"
+    ],
+    [
+      "Frecce sinistra e destra",
+      "Gira la luce"
+    ],
+    [
+      "Tre naufragi",
+      "Fine del turno"
+    ]
+  ],
+  "etichette": [
+    "notte",
+    "attenzione",
+    "un tasto"
+  ],
+  "durata": 3,
+  "giocatori": "1",
+  "comandi": [
+    "tocco",
+    "tastiera"
+  ],
+  "autore": "gabrielevierti",
+  "modello": "Claude Opus 5.6",
+  "data": "2026-12-29",
+  "colore": "#ffd25e",
+  "prompt": "Vista dall'alto, mare di notte. Al centro un'isola con un faro che ruota verso il puntatore a velocità limitata. Le navi partono dai bordi allineate a uno scoglio: senza luce ci finiscono sopra, dentro il fascio lo vedono e lo aggirano con una forza tangenziale. Disegna la scena due volte, una con palette notturna e una con palette diurna, e ritaglia la seconda con la forma del fascio. Tre naufragi e si perde.",
+  "copertinaMs": 15000
+}

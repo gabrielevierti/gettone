@@ -1,0 +1,41 @@
+{
+  "titolo": "Marea",
+  "categoria": "azione",
+  "breve": "Una barchetta di carta contro la notte che avanza.",
+  "descrizione": [
+    "Le onde non finiscono e il sole sì. Prendi velocità tuffandoti in discesa, lascia andare sulla cresta e plana il più lontano possibile: ogni atterraggio pulito ti dà spinta, ogni lanterna ricaccia indietro il buio.",
+    "Un solo tasto, partite da un minuto, e sempre la sensazione che la prossima onda fosse quella buona."
+  ],
+  "istruzioni": [
+    [
+      "Tieni premuto",
+      "Ti tuffi: fallo in discesa"
+    ],
+    [
+      "Lascia",
+      "Voli: fallo in cresta"
+    ],
+    [
+      "Lanterne",
+      "Allontanano la notte"
+    ]
+  ],
+  "etichette": [
+    "un tasto",
+    "infinito",
+    "tramonto"
+  ],
+  "durata": 2,
+  "giocatori": "1",
+  "comandi": [
+    "tocco",
+    "tastiera"
+  ],
+  "autore": "gabrielevierti",
+  "modello": "Claude Opus 5.6",
+  "data": "2026-12-29",
+  "colore": "#ff9d86",
+  "prompt": "Fai un gioco a un solo tasto in canvas 2D, un unico file HTML. Una barchetta di carta corre su onde generate da due seni sommati. Tenendo premuto la gravità triplica: in discesa si accelera, in cresta si vola. Se atterro con la velocità parallela all'onda è una «scia perfetta» e guadagno spinta. La notte insegue da sinistra e accelera; le lanterne la respingono. Il cielo va dal tramonto al viola man mano che il buio si avvicina. Stile carta ritagliata.",
+  "copertinaMs": 5600,
+  "evidenza": 8
+}

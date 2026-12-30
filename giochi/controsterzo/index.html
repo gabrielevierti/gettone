@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Controsterzo</title>
+<body>
+<script src="../_kit/kit.js"></script>
+<script>
+const { tra, limita, caso } = Kit;
+const K = Kit({
+  titolo: 'Controsterzo',
+  testo: 'Tre giri nell’ora più calda. L’auto accelera da sola: tu sterzi, a sinistra e a destra dello schermo o con le frecce. Una derapata lunga, quando la raddrizzi, ti dà la spinta.',
+  colori: { fondo: '#7a2f1d', testo: '#fff4dc', tasto: '#ffd84d', tastoTesto: '#5a1a10' },
+});
+const GIRI = 3, LARGA = 152;
+const PUNTI = [[0, 0], [520, -50], [930, 40], [1130, 330], [930, 610], [560, 560], [330, 760], [470, 1090], [200, 1330], [-220, 1230], [-330, 880], [-690, 700], [-820, 330], [-480, 30]];
+// Curva morbida chiusa che passa da tutti i punti.
+const pista = []; PUNTI.forEach((_, i) => { const p = (j) => PUNTI[(i + j + PUNTI.length) % PUNTI.length], [a, b, c, d] = [p(-1), p(0), p(1), p(2)]; for (let s = 0; s < 24; s++) { const t = s / 24, f = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); pista.push([f(0), f(1)]); } });
+const L = pista.length, via = new Path2D(); pista.forEach(([x, y], i) => (i ? via.lineTo(x, y) : via.moveTo(x, y))); via.closePath();
+const vicino = (x, y, da, finestra) => { let m = 1e9, q = da; for (let i = -finestra; i <= finestra; i++) { const j = (da + i + L * 9) % L, d = (pista[j][0] - x) ** 2 + (pista[j][1] - y) ** 2; if (d < m) { m = d; q = j; } } return [q, Math.sqrt(m)]; };
+const rnd = caso(42), cose = [];
+for (let i = 0; i < 1500 && cose.length < 190; i++) { const x = -1500 + rnd() * 3300, y = -700 + rnd() * 2700, [, d] = vicino(x, y, 0, L >> 1), t = rnd(), r = t < 0.62 ? 24 + rnd() * 14 : t < 0.86 ? 13 + rnd() * 10 : t < 0.93 ? 52 : 30; if (d < LARGA * 0.62 + r + 12 || cose.some((c) => Math.hypot(c.x - x, c.y - y) < c.r + r + 8)) continue; cose.push({ x, y, r, t: t < 0.62 ? 0 : t < 0.86 ? 1 : t < 0.93 ? 2 : 3, a: rnd() * 6 }); }
+let a, gomme, polvere, cam, giro, passo, ghost, reg, regT, testi, tempi, fuori;
+
+K.gioco({
+  inizia() {
+    const ang = Math.atan2(pista[4][1] - pista[0][1], pista[4][0] - pista[0][0]);
+    a = { x: pista[0][0], y: pista[0][1], ang, vx: 0, vy: 0, carica: 0, turbo: 0, sterzo: 0 }; gomme = []; polvere = []; cam = { x: a.x, y: a.y, z: 1 }; giro = 0; passo = 0; reg = []; regT = 0; testi = []; tempi = []; fuori = 0;
+    ghost = K.bot ? null : K.ricorda('fantasma');
+  },
+  passo(dt) {
+    const v = Math.hypot(a.vx, a.vy); let s = 0;
+    if (K.bot) { const p = pista[(passo + 7 + Math.floor(v / 62)) % L], d = Math.atan2(p[1] - a.y, p[0] - a.x) - a.ang, e = Math.atan2(Math.sin(d), Math.cos(d)); s = limita(e * 3.4, -1, 1); }
+    else { if (K.tasti.has('arrowleft') || K.tasti.has('a')) s--; if (K.tasti.has('arrowright') || K.tasti.has('d')) s++; if (K.punta.giu) s = K.punta.x < K.W / 2 ? -1 : 1; }
+    a.sterzo = tra(a.sterzo, s, 1 - Math.pow(0.0006, dt));
+    const ferma = !K.bot && K.t < 1.4;
+    const cx = Math.cos(a.ang), cy = Math.sin(a.ang); let av = a.vx * cx + a.vy * cy, lat = -a.vx * cy + a.vy * cx;
+    const [q, d] = vicino(a.x, a.y, passo, 14); const erba = d > LARGA * 0.55; if (erba) fuori += dt;
+    if (!ferma) av += (a.turbo > 0 ? 720 : 430) * dt;
+    av -= av * (erba ? 2.1 : 0.78) * dt; lat -= lat * (Math.abs(s) > 0.3 ? 1.75 : 3.6) * dt;
+    a.ang += a.sterzo * 3.05 * limita(v / 260, 0, 1) * dt;
+    a.vx = cx * av - cy * lat; a.vy = cy * av + cx * lat; a.x += a.vx * dt; a.y += a.vy * dt; a.turbo = Math.max(0, a.turbo - dt);
+    const deriva = Math.abs(lat) > 85 && !erba;
+    if (deriva) { a.carica += dt; if (Math.random() < 0.7) polvere.push({ x: a.x - cx * 18 + (Math.random() - 0.5) * 16, y: a.y - cy * 18 + (Math.random() - 0.5) * 16, r: 6, t: 0, o: false }); if (!K.bot && Math.random() < 0.25) K.soffio(0.12, 2400, 0.035); }
+    else if (a.carica && Math.abs(lat) < 48) { if (a.carica > 0.55) { a.turbo = Math.min(1.3, a.carica * 0.75); testi.push({ s: a.carica > 1.3 ? 'Che derapata!' : 'Spinta!', t: 0 }); K.nota(220, 0.5, 'sawtooth', 0.09, 0, 660); } a.carica = 0; }
+    if (erba) { if (Math.random() < 0.6) polvere.push({ x: a.x - cx * 16, y: a.y - cy * 16, r: 9, t: 0, o: true }); }
+    for (const l of [-15, 15]) { const X = a.x - cx * 21 - cy * l, Y = a.y - cy * 21 + cx * l, k = l < 0 ? 'g1' : 'g2'; if (deriva && a[k]) gomme.push([a[k][0], a[k][1], X, Y]); a[k] = deriva ? [X, Y] : null; } if (gomme.length > 900) gomme.splice(0, gomme.length - 900);
+    for (const c of cose) { if (c.t === 1) continue; const e = Math.hypot(c.x - a.x, c.y - a.y), m = c.r * 0.7 + 13; if (e < m) { const nx = (a.x - c.x) / e, ny = (a.y - c.y) / e, vn = a.vx * nx + a.vy * ny; a.x = c.x + nx * m; a.y = c.y + ny * m; if (vn < 0) { a.vx -= vn * 1.5 * nx; a.vy -= vn * 1.5 * ny; K.soffio(0.2, 300, 0.3); } } }
+    polvere = polvere.filter((p) => { p.t += dt; p.r += dt * 26; return p.t < 0.75; }); testi = testi.filter((p) => (p.t += dt) < 1.1);
+    let delta = q - passo; if (delta < -L / 2) { giro++; if (giro) tempi.push(K.t); if (giro > 0 && giro < GIRI) { testi.push({ s: giro === GIRI - 1 ? 'Ultimo giro' : `Giro ${giro + 1}`, t: 0 }); K.nota(660, 0.2, 'triangle', 0.14); K.nota(880, 0.3, 'triangle', 0.14, 0.1); } } else if (delta > L / 2) giro--; passo = q;
+    if (!ferma && (regT += dt) > 0.1) { regT = 0; reg.push([Math.round(a.x), Math.round(a.y), +a.ang.toFixed(2)]); }
+    const u = 1 - Math.pow(0.02, dt); cam.x = tra(cam.x, a.x + a.vx * 0.42, u); cam.y = tra(cam.y, a.y + a.vy * 0.42, u); cam.z = tra(cam.z, 1.12 - v / 2400, u);
+    const T = Math.max(0, K.t - 1.4); K.hud(`${T.toFixed(1).replace('.', ',')} s<small>${Math.round(v * 0.36)} km/h</small>`, `Giro ${limita(giro + 1, 1, GIRI)}<small>di ${GIRI}</small>`);
+    if (!K.bot && giro >= GIRI) { const tempo = Math.round(T * 100) / 100, r = K.ricorda('record'); if (r == null || tempo < r) K.ricorda('fantasma', reg); [523, 659, 784, 1046].forEach((f, i) => K.nota(f, 0.3, 'triangle', 0.14, i * 0.1)); K.fine(tempo, { meno: true, unita: 's', frase: 'Traguardo' }); }
+  },
+  disegna(c) {
+    const { W, H } = K, z = (Math.min(W, H) / 560) * cam.z * (W < H ? 0.9 : 1.12); c.fillStyle = '#dc9b57'; c.fillRect(0, 0, W, H);
+    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cam.x, -cam.y);
+    // campi arati
+    const vx = W / z / 2 + 80, vy = H / z / 2 + 80; c.lineWidth = 9; c.strokeStyle = '#d18d49'; c.beginPath(); for (let y = Math.floor((cam.y - vy) / 34) * 34; y < cam.y + vy; y += 34) { c.moveTo(cam.x - vx, y + Math.sin((cam.x - vx) / 160 + y) * 7); for (let x = Math.floor((cam.x - vx) / 60) * 60; x < cam.x + vx + 60; x += 60) c.lineTo(x, y + Math.sin(x / 160 + y) * 7); } c.stroke();
+    c.lineJoin = 'round'; c.strokeStyle = '#c17a3c'; c.lineWidth = LARGA + 60; c.stroke(via);
+    c.strokeStyle = '#fff1d6'; c.lineWidth = LARGA + 18; c.stroke(via); c.strokeStyle = '#d8402f'; c.setLineDash([30, 30]); c.stroke(via); c.setLineDash([]);
+    c.strokeStyle = '#5b4a57'; c.lineWidth = LARGA; c.stroke(via); c.strokeStyle = '#665463'; c.lineWidth = LARGA * 0.55; c.stroke(via);
+    c.strokeStyle = 'rgba(255,241,214,.45)'; c.lineWidth = 4; c.setLineDash([26, 40]); c.stroke(via); c.setLineDash([]);
+    // traguardo
+    { const [x, y] = pista[0], g = Math.atan2(pista[2][1] - pista[L - 2][1], pista[2][0] - pista[L - 2][0]); c.save(); c.translate(x, y); c.rotate(g); for (let i = 0; i < 2; i++) for (let j = 0; j < 10; j++) { c.fillStyle = (i + j) % 2 ? '#2c2230' : '#fff6e6'; c.fillRect(-14 + i * 14, -LARGA / 2 + (j * LARGA) / 10, 14, LARGA / 10); } c.restore(); }
+    c.strokeStyle = 'rgba(30,18,32,.42)'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); for (const g of gomme) { c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); } c.stroke();
+    for (const p of polvere) { c.globalAlpha = (1 - p.t / 0.75) * 0.55; c.fillStyle = p.o ? '#b8713a' : '#fff3e0'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); } c.globalAlpha = 1;
+    const auto = (x, y, g, col, f) => {
+      c.save(); c.translate(x, y); if (!f) { c.save(); c.translate(8, 11); c.rotate(g); c.scale(1.4, 1.4); c.fillStyle = 'rgba(50,20,20,.35)'; c.beginPath(); c.roundRect(-24, -13, 48, 26, 8); c.fill(); c.restore(); }
+      c.rotate(g); c.scale(1.4, 1.4); if (f) c.globalAlpha = 0.35; c.fillStyle = '#2a1d28'; for (const [i, j] of [[-15, -14], [-15, 9], [11, -14], [11, 9]]) { c.save(); c.translate(i + 4, j + 2.5); if (i > 0) c.rotate(a.sterzo * 0.5); c.fillRect(-6, -3, 12, 6); c.restore(); }
+      c.fillStyle = col; c.beginPath(); c.roundRect(-24, -12, 48, 24, [6, 10, 10, 6]); c.fill(); c.fillStyle = '#fff4dc'; c.fillRect(-24, -3.5, 48, 7); c.fillStyle = '#3a2a3c'; c.beginPath(); c.roundRect(-13, -9, 23, 18, 5); c.fill(); c.fillStyle = col; c.beginPath(); c.roundRect(-9, -8, 13, 16, 3); c.fill(); c.fillStyle = '#fff4dc'; c.fillRect(-9, -3, 13, 6); c.fillStyle = '#ffe9a0'; c.fillRect(21, -10, 3, 5); c.fillRect(21, 5, 3, 5); c.fillStyle = '#7d1f18'; c.fillRect(-26, -11, 4, 22); c.restore();
+    };
+    if (ghost && K.t > 1.4) { const i = (K.t - 1.4) / 0.1, p = ghost[Math.floor(i)], n = ghost[Math.floor(i) + 1]; if (p && n) auto(tra(p[0], n[0], i % 1), tra(p[1], n[1], i % 1), n[2], '#8a5a7a', true); }
+    if (a.turbo > 0) { c.save(); c.translate(a.x, a.y); c.rotate(a.ang); c.fillStyle = '#ffd84d'; c.beginPath(); c.moveTo(-34, -9); c.lineTo(-58 - Math.random() * 26, 0); c.lineTo(-34, 9); c.fill(); c.restore(); }
+    auto(a.x, a.y, a.ang, '#e5442f');
+    for (const o of cose) {
+      if (Math.abs(o.x - cam.x) > vx + 90 || Math.abs(o.y - cam.y) > vy + 90) continue;
+      if (o.t === 0) { c.fillStyle = 'rgba(90,40,30,.28)'; c.beginPath(); c.ellipse(o.x + o.r * 1.1, o.y + o.r * 0.8, o.r * 1.5, o.r * 0.7, 0.6, 0, 7); c.fill(); c.fillStyle = '#3f6b45'; c.beginPath(); c.arc(o.x, o.y, o.r, 0, 7); c.fill(); c.fillStyle = '#568a55'; c.beginPath(); c.arc(o.x - o.r * 0.16, o.y - o.r * 0.18, o.r * 0.7, 0, 7); c.fill(); c.fillStyle = '#78ab66'; c.beginPath(); c.arc(o.x - o.r * 0.28, o.y - o.r * 0.32, o.r * 0.36, 0, 7); c.fill(); }
+      if (o.t === 1) { c.fillStyle = '#b97435'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(o.x + Math.cos(o.a + i * 1.7) * o.r * 0.7, o.y + Math.sin(o.a + i * 1.7) * o.r * 0.7, o.r * 0.42, 0, 7); c.fill(); } c.fillStyle = '#f0c24f'; c.beginPath(); c.arc(o.x, o.y, o.r * 0.3, 0, 7); c.fill(); }
+      if (o.t === 2) { c.save(); c.translate(o.x, o.y); c.rotate(o.a); c.fillStyle = 'rgba(90,40,30,.28)'; c.fillRect(-30, -22, 84, 66); c.fillStyle = '#c9553a'; c.fillRect(-42, -30, 84, 30); c.fillStyle = '#a84430'; c.fillRect(-42, 0, 84, 30); c.fillStyle = '#f5e3c3'; c.fillRect(18, -20, 12, 12); c.restore(); }
+      if (o.t === 3) { c.fillStyle = 'rgba(90,40,30,.28)'; c.beginPath(); c.arc(o.x + 9, o.y + 9, o.r * 0.8, 0, 7); c.fill(); c.fillStyle = '#f2cd72'; c.beginPath(); c.arc(o.x, o.y, o.r * 0.8, 0, 7); c.fill(); c.strokeStyle = '#d3a345'; c.lineWidth = 3; for (const k of [0.6, 0.4, 0.2]) { c.beginPath(); c.arc(o.x, o.y, o.r * k, 0, 7); c.stroke(); } }
+    }
+    c.restore(); c.textAlign = 'center';
+    if (a.carica > 0.2 && !K.anteprima) { const w = Math.min(170, W * 0.4), k = limita(a.carica / 1.5, 0, 1); c.fillStyle = 'rgba(90,26,16,.45)'; c.beginPath(); c.roundRect(W / 2 - w / 2, H - 70, w, 12, 6); c.fill(); c.fillStyle = k > 0.36 ? '#ffd84d' : '#fff4dc'; c.beginPath(); c.roundRect(W / 2 - w / 2, H - 70, w * k, 12, 6); c.fill(); }
+    if (!K.bot && K.t < 2) { c.font = `400 ${Math.min(W, H) * 0.2}px Bagel, sans-serif`; c.fillStyle = '#fff4dc'; c.fillText(K.t < 0.5 ? 'Pronti' : K.t < 1.4 ? '…' : 'Via!', W / 2, H * 0.36); }
+    c.font = `400 ${Math.min(W, H) * 0.075}px Bagel, sans-serif`; testi.forEach((p) => { c.globalAlpha = 1 - p.t / 1.1; c.fillStyle = '#fff4dc'; if (!K.anteprima) c.fillText(p.s, W / 2, H * 0.27 - p.t * 30); }); c.globalAlpha = 1;
+  },
+});
+</script>

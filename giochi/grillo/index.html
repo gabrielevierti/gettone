@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grillo</title>
+<body>
+<script src="../_kit/kit.js"></script>
+<script>
+const { limita, caso } = Kit;
+const K = Kit({
+  titolo: 'Grillo',
+  testo: 'Tocca quando la lancetta passa su un sassolino. Due giri puliti e quell’anello resta nella canzone. Quando li hai chiusi tutti, l’hai scritta tu.',
+  colori: { fondo: '#3a1238', testo: '#ffe8d2', tasto: '#ff6f91', tastoTesto: '#3a1238' },
+});
+// Cinque anelli, dal basso verso l'alto: tamburo, mani, grillo, basso, melodia.
+const ANELLI = [
+  { nome: 'il tamburo', col: '#ff7c5c', schemi: ['x...x...x...x...', 'x...x..x..x.x...', 'x..x..x.x...x...'] },
+  { nome: 'le mani', col: '#ffc05c', schemi: ['....x.......x...', '....x.......x.x.', '....x..x....x...'] },
+  { nome: 'il grillo', col: '#c4e06a', schemi: ['..x...x...x...x.', 'x.x...x.x.x...x.', '..x.x...x.x.x...'] },
+  { nome: 'il basso', col: '#6fd3c7', schemi: ['x.....x...x.....', 'x..x....x..x....', 'x.....x.x.....x.'] },
+  { nome: 'la melodia', col: '#ff9fd0', schemi: ['x..x..x...x.x...', '..x.x..x..x...x.', 'x.x..x..x...x.x.'] },
+];
+const GAMMA = [0, 3, 5, 7, 10, 12, 15];
+let brano, bpm, anello, schemi, note, puliti, vite, punti, catena, colpi, giroN, lampi, scritte, t0, ultimoPasso, chiuso, finale, onda;
+const adesso = () => (K.ac && !K.bot ? K.ac.currentTime - (K.ac.outputLatency || 0) : K.t);
+const durata = () => (60 / bpm) * 4;
+
+function nuovo(b) {
+  brano = b; bpm = Math.min(132, 92 + b * 8); anello = 0; puliti = 0; finale = 0; const r = caso((Math.random() * 1e9) | 0);
+  schemi = ANELLI.map((a) => [...a.schemi[(r() * a.schemi.length) | 0]].map((c) => c === 'x'));
+  const base = [0, 0, 5, 7][(r() * 4) | 0]; note = { basso: Array.from({ length: 16 }, (_, i) => [0, 0, 7, 5][(i / 4) | 0] + base), mel: Array.from({ length: 16 }, () => GAMMA[(r() * GAMMA.length) | 0] + base) };
+  t0 = adesso() + 0.6; giroN = -1; ultimoPasso = -1; colpi = new Set(); chiuso = 0;
+}
+function voce(i, s, q = 0, v = 1) {
+  if (i === 0) { K.nota(150, 0.28, 'sine', 0.55 * v, q, 42); } else if (i === 1) { K.soffio(0.14, 1700, 0.32 * v, q); K.soffio(0.05, 2600, 0.2 * v, q + 0.012); }
+  else if (i === 2) { K.nota(4200, 0.035, 'triangle', 0.07 * v, q); K.nota(4500, 0.05, 'triangle', 0.07 * v, q + 0.045); } else if (i === 3) K.nota(55 * Math.pow(2, note.basso[s] / 12), 0.32, 'triangle', 0.42 * v, q);
+  else { const f = 440 * Math.pow(2, note.mel[s] / 12); K.nota(f, 0.42, 'triangle', 0.15 * v, q); K.nota(f * 2, 0.25, 'sine', 0.05 * v, q); }
+}
+function tocca() {
+  if (finale) return; const T = (adesso() - t0) / durata(); if (T < -0.05) return;
+  let m = null, d = 1e9; schemi[anello].forEach((on, s) => { if (!on) return; for (const g of [Math.floor(T), Math.floor(T) + 1]) { const e = Math.abs(T - (g + s / 16)) * durata(); if (e < d) { d = e; m = [g, s]; } } });
+  const id = m && m.join(':');
+  if (d < 0.115 && !colpi.has(id)) { colpi.add(id); catena++; const b = d < 0.05; punti += (b ? 15 : 10) * (1 + Math.min(3, Math.floor(catena / 10))); voce(anello, m[1]); lampi.push({ a: anello, s: m[1], t: 0, b }); if (b) scritte.push({ t: 0, s: catena % 10 ? 'in tempo' : `${catena} di fila` }); }
+  else { catena = 0; errori++; K.nota(110, 0.09, 'square', 0.05); onda = 1; }
+}
+let errori = 0;
+K.su.giu = tocca; K.su.tasto = (t) => { if (t.length === 1 || t.startsWith('arrow') || t === 'enter') tocca(); };
+
+K.gioco({
+  inizia() { vite = 3; punti = 0; catena = 0; lampi = []; scritte = []; errori = 0; onda = 0; nuovo(0); if (K.bot) { anello = 3; t0 = K.t; } },
+  passo(dt) {
+    const T = (adesso() - t0) / durata(), passo = Math.floor(T * 16);
+    // gli anelli chiusi suonano da soli, prenotati un passo in anticipo
+    while (ultimoPasso < passo + 1) { ultimoPasso++; if (ultimoPasso < 0) continue; const s = ultimoPasso % 16, q = t0 + (ultimoPasso / 16) * durata() - (K.ac && !K.bot ? K.ac.currentTime : K.t); for (let i = 0; i < (finale ? 5 : anello); i++) if (schemi[i][s]) { voce(i, s, q, 0.7); lampi.push({ a: i, s, t: -Math.max(0, q) }); } if (K.bot && !finale && schemi[anello][s]) { lampi.push({ a: anello, s, t: -Math.max(0, q), b: true }); colpi.add(`${Math.floor(ultimoPasso / 16)}:${s}`); } }
+    const g = Math.floor(T - 0.05);
+    if (g > giroN) {
+      const g0 = giroN; giroN = g;
+      if (finale) { if (g >= finale) { punti += 200; nuovo(brano + 1); } }
+      else if (g0 >= 0) {
+        const tot = schemi[anello].filter(Boolean).length, presi = [...colpi].filter((c) => +c.split(':')[0] === g0).length, q = (presi - errori * 0.5) / tot; errori = 0;
+        if (q >= 0.74) { puliti++; if (puliti >= 2) { puliti = 0; chiuso = 1; anello++; if (anello >= 5) { finale = g + 3; anello = 4; scritte.push({ t: -0.2, s: 'Canzone finita', g: 1 }); } else scritte.push({ t: 0, s: `Ora ${ANELLI[anello].nome}`, g: 1 }); } else scritte.push({ t: 0, s: 'Ancora uno così', g: 1 }); }
+        else if (g0 > 0 && q < 0.45) { vite--; puliti = 0; scritte.push({ t: 0, s: 'Fuori tempo', g: 1 }); if (vite <= 0) K.fine(punti, { unita: 'punti', frase: brano ? `${brano} canzon${brano === 1 ? 'e finita' : 'i finite'}` : 'Il grillo si è zittito' }); }
+      }
+      if (colpi.size > 60) colpi = new Set([...colpi].slice(-20));
+    }
+    for (const l of lampi) l.t += dt; lampi = lampi.filter((l) => l.t < 0.5); scritte = scritte.filter((s) => (s.t += dt) < (s.g ? 1.5 : 0.6)); onda = Math.max(0, onda - dt * 4); chiuso = Math.max(0, chiuso - dt * 1.4);
+    K.hud(`${punti}<small>${catena > 4 ? `${catena} di fila` : 'punti'}</small>`, `${'●'.repeat(Math.max(0, vite))}<span style="opacity:.3">${'●'.repeat(3 - Math.max(0, vite))}</span><small>${finale ? 'ascolta' : ANELLI[anello].nome}</small>`);
+  },
+  disegna(c) {
+    const { W, H, t } = K, cx = W / 2, cy = H / 2 + (K.anteprima ? 0 : 8), R = Math.min(W * 0.46, H * (K.anteprima ? 0.45 : 0.41)), T = (adesso() - t0) / durata(), a = T * Math.PI * 2 - Math.PI / 2, batte = Math.pow(1 - ((T * 4) % 1 + 1) % 1, 3);
+    c.fillStyle = '#3a1238'; c.fillRect(0, 0, W, H);
+    for (let i = 7; i > 0; i--) { c.fillStyle = i % 2 ? '#441843' : '#4e1f4c'; c.beginPath(); c.arc(cx, cy, R * (1.05 + i * 0.24) + batte * 4 * i, 0, 7); c.fill(); }
+    // foglie d'erba in controluce
+    c.lineCap = 'round'; c.strokeStyle = '#2a0b2a'; for (let i = 0; i < W / 26; i++) { const x = i * 26 + ((i * 37) % 17), h = H * (0.06 + ((i * 53) % 29) / 200), s = Math.sin(t * 1.3 + i) * 5 + batte * 3; c.lineWidth = 7; c.beginPath(); c.moveTo(x, H + 4); c.quadraticCurveTo(x, H - h * 0.6, x + s + ((i * 13) % 19) - 9, H - h); c.stroke(); }
+    c.save(); c.translate(cx + (Math.random() - 0.5) * onda * 8, cy); c.fillStyle = '#2c0c2c'; c.beginPath(); c.arc(0, 0, R * 1.06, 0, 7); c.fill();
+    const rr = (i) => R * (0.96 - i * 0.145);
+    for (let i = 0; i < 5; i++) {
+      const A = ANELLI[i], attivo = i === anello && !finale, chiusa = i < anello || finale, r = rr(i);
+      c.strokeStyle = attivo ? 'rgba(255,232,210,.2)' : chiusa ? A.col : 'rgba(255,232,210,.07)'; c.globalAlpha = chiusa ? 0.35 + batte * 0.25 : 1; c.lineWidth = attivo ? R * 0.115 : R * 0.02; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.globalAlpha = 1;
+      if (i > anello && !finale) continue;
+      if (attivo && puliti) { c.strokeStyle = A.col; c.globalAlpha = 0.5; c.lineWidth = R * 0.115; c.beginPath(); c.arc(0, 0, r, -Math.PI / 2, a - Math.floor(T) * 0); c.globalAlpha = 0.16; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.globalAlpha = 1; }
+      schemi[i].forEach((on, s) => { const q = (s / 16) * Math.PI * 2 - Math.PI / 2, x = Math.cos(q) * r, y = Math.sin(q) * r; if (!on) { if (attivo) { c.fillStyle = 'rgba(255,232,210,.16)'; c.beginPath(); c.arc(x, y, R * 0.008, 0, 7); c.fill(); } return; } const l = lampi.find((l) => l.a === i && l.s === s && l.t >= 0), k = l ? 1 - l.t / 0.5 : 0; if (k) { c.fillStyle = A.col; c.globalAlpha = k * 0.35; c.beginPath(); c.arc(x, y, R * (0.05 + (1 - k) * 0.13), 0, 7); c.fill(); c.globalAlpha = 1; } c.fillStyle = k > 0.3 ? '#fff' : A.col; c.beginPath(); c.arc(x, y, R * ((attivo ? 0.047 : 0.03) + k * 0.018), 0, 7); c.fill(); });
+    }
+    // lancetta
+    c.strokeStyle = 'rgba(255,232,210,.9)'; c.lineWidth = R * 0.014; c.beginPath(); c.moveTo(Math.cos(a) * R * 0.22, Math.sin(a) * R * 0.22); c.lineTo(Math.cos(a) * R * 1.02, Math.sin(a) * R * 1.02); c.stroke();
+    c.fillStyle = '#ffe8d2'; c.beginPath(); c.arc(Math.cos(a) * rr(finale ? 0 : anello), Math.sin(a) * rr(finale ? 0 : anello), R * 0.022, 0, 7); c.fill();
+    // il grillo, al centro
+    const s = (R / 260) * (1 + batte * 0.07); c.scale(s, s); c.fillStyle = '#c4e06a'; c.beginPath(); c.ellipse(0, 6, 27, 34 - batte * 3, 0, 0, 7); c.fill(); c.fillStyle = '#a3c24f'; c.beginPath(); c.ellipse(-12, 14, 12, 24, 0.25, 0, 7); c.ellipse(12, 14, 12, 24, -0.25, 0, 7); c.fill();
+    c.strokeStyle = '#a3c24f'; c.lineWidth = 6; for (const l of [-1, 1]) { c.beginPath(); c.moveTo(l * 18, 20); c.lineTo(l * 42, -4 - batte * 8); c.lineTo(l * 46, 36); c.stroke(); } c.strokeStyle = '#c4e06a'; c.lineWidth = 3; for (const l of [-1, 1]) { c.beginPath(); c.moveTo(l * 8, -26); c.quadraticCurveTo(l * 16, -50, l * 34, -48 + Math.sin(t * 5 + l) * 5); c.stroke(); }
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(-10, -12, 8.5, 0, 7); c.arc(10, -12, 8.5, 0, 7); c.fill(); c.fillStyle = '#3a1238'; const ox = Math.cos(a) * 3, oy = Math.sin(a) * 3; c.beginPath(); c.arc(-10 + ox, -12 + oy, 4, 0, 7); c.arc(10 + ox, -12 + oy, 4, 0, 7); c.fill(); c.strokeStyle = '#3a1238'; c.lineWidth = 2.6; c.beginPath(); c.arc(0, 1, 6, 0.3, 2.84); c.stroke();
+    c.restore(); if (K.anteprima) return; c.textAlign = 'center';
+    for (const s of scritte) { if (s.t < 0) continue; c.globalAlpha = 1 - s.t / (s.g ? 1.5 : 0.6); c.fillStyle = s.g ? '#ffe8d2' : ANELLI[anello].col; c.font = `400 ${R * (s.g ? 0.17 : 0.1)}px Bagel, sans-serif`; c.fillText(s.s, cx, s.g ? Math.max(cy - R * 1.12, 92) : cy + R * 0.36 - s.t * 20); } c.globalAlpha = 1;
+  },
+});
+</script>

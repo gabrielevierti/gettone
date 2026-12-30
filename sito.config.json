@@ -1,0 +1,169 @@
+{
+  "nome": "Gettone",
+  "motto": "Ogni gioco è costato qualche gettone",
+  "descrizione": "Gettone raccoglie dal web i giochi fatti con l’intelligenza artificiale e li divide per modello. Si giocano nel browser, li vota chi li prova.",
+  "repo": "gabrielevierti/gettone",
+  "moderazione": "manuale",
+  "giochiDellaCasa": true,
+  "modelli": [
+    {
+      "id": "claude",
+      "nome": "Claude",
+      "di": "Anthropic",
+      "sigla": "Cl",
+      "colore": "#e8956d"
+    },
+    {
+      "id": "gpt",
+      "nome": "GPT",
+      "di": "OpenAI",
+      "sigla": "Gp",
+      "colore": "#5fcfa8"
+    },
+    {
+      "id": "gemini",
+      "nome": "Gemini",
+      "di": "Google",
+      "sigla": "Ge",
+      "colore": "#6fb1ff"
+    },
+    {
+      "id": "grok",
+      "nome": "Grok",
+      "di": "xAI",
+      "sigla": "Gk",
+      "colore": "#cfd6de"
+    },
+    {
+      "id": "deepseek",
+      "nome": "DeepSeek",
+      "di": "DeepSeek",
+      "sigla": "Ds",
+      "colore": "#7f8cff"
+    },
+    {
+      "id": "qwen",
+      "nome": "Qwen",
+      "di": "Alibaba",
+      "sigla": "Qw",
+      "colore": "#b18bff"
+    },
+    {
+      "id": "kimi",
+      "nome": "Kimi",
+      "di": "Moonshot AI",
+      "sigla": "Ki",
+      "colore": "#f2c65c"
+    },
+    {
+      "id": "glm",
+      "nome": "GLM",
+      "di": "Zhipu AI",
+      "sigla": "Gl",
+      "colore": "#55c8e6"
+    },
+    {
+      "id": "mistral",
+      "nome": "Mistral",
+      "di": "Mistral AI",
+      "sigla": "Mi",
+      "colore": "#ff8f52"
+    },
+    {
+      "id": "misti",
+      "nome": "Più modelli",
+      "di": "Lavoro di squadra",
+      "sigla": "++",
+      "colore": "#ee86bb"
+    },
+    {
+      "id": "ignoto",
+      "nome": "Modello non detto",
+      "di": "L’autore dice AI, non quale",
+      "sigla": "?",
+      "colore": "#8fa3b5"
+    }
+  ],
+  "radar": {
+    "attivo": true,
+    "massimo": 6000,
+    "fonti": {
+      "jam": true,
+      "itch": true,
+      "github": true,
+      "hf": true,
+      "hn": true
+    },
+    "limiti": {
+      "jam": 2500,
+      "github": 2500,
+      "itch": 1500,
+      "hf": 700,
+      "hn": 500
+    },
+    "perAutore": 12,
+    "stelleMinime": 0,
+    "daQuando": "2024-09-01",
+    "pagineElenco": 6,
+    "argomento": "gettone",
+    "argomentiAI": [
+      "vibe-coding",
+      "vibe-coded",
+      "vibecoding",
+      "ai-generated",
+      "made-with-ai",
+      "ai-game",
+      "ai-coding"
+    ],
+    "argomentiGioco": [
+      "game",
+      "games",
+      "browser-game",
+      "html5-game",
+      "web-game",
+      "threejs",
+      "phaser",
+      "puzzle-game",
+      "arcade-game"
+    ],
+    "blocca": []
+  },
+  "categorie": [
+    {
+      "id": "azione",
+      "nome": "Azione"
+    },
+    {
+      "id": "corse",
+      "nome": "Corse"
+    },
+    {
+      "id": "avventura",
+      "nome": "Avventura"
+    },
+    {
+      "id": "strategia",
+      "nome": "Strategia"
+    },
+    {
+      "id": "simulazione",
+      "nome": "Simulazione"
+    },
+    {
+      "id": "rompicapo",
+      "nome": "Rompicapo"
+    },
+    {
+      "id": "musica",
+      "nome": "Musica"
+    },
+    {
+      "id": "in-due",
+      "nome": "In due"
+    },
+    {
+      "id": "esperimenti",
+      "nome": "Esperimenti"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "titolo": "Ultimo treno",
+  "categoria": "avventura",
+  "breve": "Una carrozza vuota e un cappotto che non è di nessuno.",
+  "descrizione": [
+    "Il regionale delle 23:48 parte con te solo dentro. Sul sedile di fronte c'è un cappotto piegato bene, come lo piega chi torna subito.",
+    "Una storia breve da leggere in dieci minuti, con quattro finali. Uno è una cucina accesa, uno è il mare."
+  ],
+  "istruzioni": [
+    [
+      "Scegli",
+      "Ogni risposta cambia vagone"
+    ],
+    [
+      "Quattro finali",
+      "Il gioco ricorda quelli trovati"
+    ]
+  ],
+  "etichette": [
+    "da leggere",
+    "a bivi",
+    "quattro finali"
+  ],
+  "durata": 10,
+  "giocatori": "1",
+  "comandi": [
+    "tocco",
+    "mouse"
+  ],
+  "autore": "gabrielevierti",
+  "modello": "Claude Opus 5.6",
+  "data": "2026-12-29",
+  "colore": "#ef7f5a",
+  "prompt": "Racconto a bivi in italiano su un treno notturno, tono quieto e strano, frasi corte, niente spiegoni. Venti scene, quattro finali. Sopra il testo disegna in canvas il finestrino della carrozza con il paesaggio che scorre e cambia a seconda della scena: città, campagna, galleria, neve, mare, una stazione che non esiste, l'alba. Di fronte, un sedile con un cappotto, un uomo semitrasparente o una bambina.",
+  "copertinaMs": 2300
+}

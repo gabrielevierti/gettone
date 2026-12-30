@@ -1,0 +1,51 @@
+name: Pubblica un gioco
+description: Un gioco per browser fatto, almeno in parte, con un’AI.
+title: '[Gioco] '
+body:
+  - type: input
+    id: titolo
+    attributes:
+      label: Titolo
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Indirizzo del gioco
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: modello
+    attributes:
+      label: Con quale modello
+      placeholder: Claude Opus 5.6, GPT 6 Astra
+    validations:
+      required: true
+  - type: input
+    id: categoria
+    attributes:
+      label: Genere
+      description: "Uno fra: Azione, Corse, Avventura, Strategia, Simulazione, Rompicapo, Musica, In due, Esperimenti."
+    validations:
+      required: true
+  - type: input
+    id: breve
+    attributes:
+      label: In una frase
+    validations:
+      required: true
+  - type: input
+    id: durata
+    attributes:
+      label: Durata di una partita
+      description: In minuti.
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Descrizione
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: Se vuoi condividerlo.

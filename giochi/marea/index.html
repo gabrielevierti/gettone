@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marea</title>
+<body>
+<script src="../_kit/kit.js"></script>
+<script>
+const { tra, limita, caso, mischia } = Kit;
+const K = Kit({
+  titolo: 'Marea',
+  testo: 'Tieni premuto in discesa per tuffarti, lascia in cresta per volare. Le lanterne tengono lontana la notte.',
+  colori: { fondo: '#17474f', testo: '#fff6e6', tasto: '#ff8f6b', tastoTesto: '#3b1420' },
+});
+
+// Il mare è una somma di due onde lunghe: valli morbide, creste da cui saltare.
+const alto = (x) => 44 + Math.min(46, Math.max(0, x) / 260);
+const mare = (x) => -alto(x) * (Math.sin(x * 0.0085) * 0.72 + Math.sin(x * 0.0051 + 1.3) * 0.58);
+const pende = (x) => (mare(x + 1) - mare(x - 1)) / 2;
+
+let b, notte, luci, schizzi, scia, scritte, serie, zoom, vista, prese;
+const rnd = caso(7);
+const gabbiani = Array.from({ length: 7 }, (_, i) => ({ x: rnd(), y: rnd(), v: 0.4 + rnd() * 0.6, f: i }));
+
+function lanterna(x) { return { x, y: mare(x) - 60 - Math.random() * 130, presa: 0, f: Math.random() * 6 }; }
+
+K.gioco({
+  inizia() {
+    b = { x: 0, y: mare(0), vx: 300, vy: 0, aria: 0, ang: 0 };
+    notte = -700; luci = []; for (let i = 1; i < 6; i++) luci.push(lanterna(500 + i * 620));
+    schizzi = []; scia = []; scritte = []; serie = 0; prese = 0; zoom = 1; vista = 0;
+  },
+  passo(dt) {
+    const s = pende(b.x + b.vx * 0.05);
+    const premuto = K.bot ? s > 0.06 && (b.aria < 0.05 || pende(b.x + b.vx * 0.25) > 0.1) : K.punta.giu || K.tasti.has(' ') || K.tasti.has('arrowdown');
+    b.vy += (premuto ? 2100 : 640) * dt;
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    const m = mare(b.x);
+    if (b.y >= m - 0.5) {
+      const p = pende(b.x), l = Math.hypot(1, p), tx = 1 / l, ty = p / l;
+      const v = Math.hypot(b.vx, b.vy), lungo = b.vx * tx + b.vy * ty, urto = Math.abs(-b.vx * ty + b.vy * tx) / (v || 1);
+      let nuovo = Math.max(lungo, 90);
+      if (b.aria > 0.28) {
+        const forte = Math.min(1, urto * 2);
+        for (let i = 0; i < 8 + forte * 22; i++) schizzi.push({ x: b.x + (Math.random() - 0.3) * 24, y: m, vx: b.vx * 0.5 + (Math.random() - 0.5) * 260, vy: -Math.random() * (120 + forte * 260), t: 0 });
+        if (urto < 0.17) {
+          serie++; nuovo *= 1.1; notte -= 40 + serie * 14;
+          scritte.push({ x: b.x, y: m - 40, t: 0, s: serie > 1 ? `Scia perfetta ×${serie}` : 'Scia perfetta' });
+          [523, 659, 784].forEach((f, i) => K.nota(f * (1 + serie * 0.06), 0.22, 'triangle', 0.1, i * 0.05));
+        } else { serie = 0; K.soffio(0.3, 700, 0.12 + forte * 0.2); }
+      }
+      nuovo -= nuovo * (0.1 + nuovo / 5200) * dt;
+      if (nuovo < 210) nuovo += 190 * dt;
+      b.vx = nuovo * tx; b.vy = nuovo * ty; b.y = m; b.aria = 0;
+      b.ang = tra(b.ang, Math.atan2(ty, tx), 1 - Math.pow(0.0001, dt));
+      if (nuovo > 420 && Math.random() < 0.5) schizzi.push({ x: b.x - 16, y: m, vx: b.vx * 0.3, vy: -60 - Math.random() * 90, t: 0 });
+    } else { b.aria += dt; b.ang = tra(b.ang, Math.atan2(b.vy, b.vx) * 0.8, 1 - Math.pow(0.02, dt)); }
+
+    for (const l of luci) {
+      if (!l.presa && Math.hypot(l.x - b.x, l.y - (b.y - 14)) < 44) { l.presa = 0.01; prese++; notte -= 170; K.nota(880, 0.35, 'sine', 0.14); K.nota(1318, 0.5, 'sine', 0.09, 0.07); }
+      if (l.presa) l.presa += dt;
+    }
+    if (luci[0].x < b.x - 700) { luci.shift(); luci.push(lanterna(luci.at(-1).x + 560 + Math.random() * 380)); }
+    schizzi = schizzi.filter((p) => { p.t += dt; p.vy += 700 * dt; p.x += p.vx * dt; p.y += p.vy * dt; return p.t < 0.8; });
+    scritte = scritte.filter((p) => (p.t += dt) < 1.4);
+    scia.push({ x: b.x - 12, y: b.y }); if (scia.length > 46) scia.shift();
+
+    notte += (235 + Math.min(330, K.t * 3.4) + Math.max(0, K.t - 97) * 1.6) * dt; notte = Math.max(notte, b.x - 1300);
+    if (K.bot) notte = Math.min(notte, b.x - 700);
+    vista = tra(vista, b.y, 1 - Math.pow(0.05, dt));
+    zoom = tra(zoom, limita(1 - Math.max(0, mare(b.x) - b.y - 120) / 900, 0.55, 1), 1 - Math.pow(0.1, dt));
+    const punti = Math.floor(b.x / 10);
+    K.hud(`${punti} m<small>${prese} lantern${prese === 1 ? 'a' : 'e'}</small>`);
+    if (notte > b.x) { K.nota(300, 0.9, 'sine', 0.2, 0, 90); K.fine(punti, { unita: 'm', frase: 'È calata la notte' }); }
+  },
+  disegna(c) {
+    const { W, H } = K, buio = limita(1 - (b.x - notte) / 950, 0, 1), s = (H / 520) * zoom * (W < H ? 0.72 : 1);
+    const cielo = c.createLinearGradient(0, 0, 0, H);
+    cielo.addColorStop(0, mischia('#5fb6b2', '#1a1f4d', buio)); cielo.addColorStop(0.45, mischia('#ffd3a3', '#4b2f6b', buio)); cielo.addColorStop(0.72, mischia('#ff9d86', '#7d3a5e', buio));
+    c.fillStyle = cielo; c.fillRect(0, 0, W, H);
+    // sole
+    const sx = W * 0.72, sy = tra(H * 0.3, H * 0.6, buio), sr = Math.min(W, H) * 0.13;
+    c.fillStyle = mischia('#fff0c4', '#ff7b61', buio); c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill();
+    c.globalAlpha = 0.18; c.beginPath(); c.arc(sx, sy, sr * 1.7, 0, 7); c.fill(); c.globalAlpha = 1;
+    // nuvole lunghe
+    c.fillStyle = mischia('#ffe9cf', '#5d3a70', buio); c.globalAlpha = 0.55;
+    for (let i = 0; i < 6; i++) { const x = ((i * 0.37 * W * 1.6 - b.x * 0.03 * (1 + i * 0.1)) % (W * 1.7) + W * 1.7) % (W * 1.7) - W * 0.4, y = H * (0.1 + ((i * 0.29) % 0.42)), l = W * (0.16 + (i % 3) * 0.07); c.beginPath(); c.roundRect(x, y, l, 9 + (i % 3) * 5, 12); c.roundRect(x + l * 0.2, y - 9, l * 0.5, 12, 12); c.fill(); }
+    c.globalAlpha = 1;
+    // gabbiani
+    c.strokeStyle = mischia('#7a5560', '#c9a5c4', buio); c.lineWidth = 2; c.lineCap = 'round';
+    for (const g of gabbiani) { const x = ((g.x * W * 1.3 + K.t * 14 * g.v - b.x * 0.05) % (W * 1.3) + W * 1.3) % (W * 1.3) - W * 0.1, y = H * (0.12 + g.y * 0.32), a = Math.sin(K.t * 5 * g.v + g.f) * 4; c.beginPath(); c.moveTo(x - 9, y - a); c.quadraticCurveTo(x - 4, y - 3, x, y); c.quadraticCurveTo(x + 4, y - 3, x + 9, y - a); c.stroke(); }
+    // mari lontani, ritagliati come carta
+    [['#f7a58c', '#5a3566', 0.12, 0.60, 16], ['#c98189', '#472f63', 0.24, 0.66, 20], ['#6f8f92', '#2f2c5c', 0.42, 0.72, 26]].forEach(([g, n, par, y0, a], i) => {
+      c.fillStyle = mischia(g, n, buio); c.beginPath(); c.moveTo(0, H);
+      for (let x = 0; x <= W + 12; x += 12) { const u = x / s + b.x * par + i * 900; c.lineTo(x, H * y0 + (Math.sin(u * 0.012) * a + Math.sin(u * 0.005 + i) * a * 0.6) * s); }
+      c.lineTo(W, H); c.fill();
+    });
+    c.save(); c.translate(W * (W < H ? 0.24 : 0.3), H * 0.64); c.scale(s, s); c.translate(-b.x, -tra(0, vista, 0.72));
+    const x0 = b.x - W * 0.32 / s - 30, x1 = b.x + W * 0.8 / s + 30, giu = vista + H / s + 200;
+    // lanterne
+    for (const l of luci) {
+      if (l.presa > 0.5) continue; const k = 1 + l.presa * 4, y = l.y + Math.sin(K.t * 2 + l.f) * 6;
+      c.globalAlpha = 1 - l.presa * 2; c.fillStyle = '#ffe9a6'; c.globalAlpha *= 0.28; c.beginPath(); c.arc(l.x, y, 30 * k, 0, 7); c.fill(); c.globalAlpha = 1 - l.presa * 2;
+      c.fillStyle = '#ffcf5e'; c.beginPath(); c.roundRect(l.x - 11, y - 14, 22, 26, 8); c.fill(); c.fillStyle = '#fff6d2'; c.beginPath(); c.ellipse(l.x, y, 5, 8, 0, 0, 7); c.fill(); c.fillStyle = '#b3523c'; c.fillRect(l.x - 8, y - 17, 16, 4); c.fillRect(l.x - 8, y + 11, 16, 4);
+    }
+    c.globalAlpha = 1;
+    const onda = (sposta) => { c.beginPath(); c.moveTo(x0, giu); for (let x = x0; x <= x1; x += 9) c.lineTo(x, mare(x) + sposta); c.lineTo(x1, giu); };
+    c.fillStyle = mischia('#fff3df', '#b9a3d6', buio); onda(0); c.fill();
+    c.fillStyle = mischia('#2f8f92', '#28356f', buio); onda(7); c.fill();
+    c.fillStyle = mischia('#23777f', '#212b5f', buio); onda(40); c.fill();
+    c.fillStyle = mischia('#195f6b', '#1a214f', buio); onda(92); c.fill();
+    c.fillStyle = mischia('#124a57', '#141a40', buio); onda(168); c.fill();
+    // scia
+    c.lineCap = 'round'; for (let i = 1; i < scia.length; i++) { c.strokeStyle = `rgba(255,250,235,${(i / scia.length) * 0.55})`; c.lineWidth = (i / scia.length) * 5; c.beginPath(); c.moveTo(scia[i - 1].x, scia[i - 1].y); c.lineTo(scia[i].x, scia[i].y); c.stroke(); }
+    c.fillStyle = '#fffaf0'; for (const p of schizzi) { c.globalAlpha = 1 - p.t / 0.8; c.beginPath(); c.arc(p.x, p.y, 3.4 - p.t * 2, 0, 7); c.fill(); } c.globalAlpha = 1;
+    // barchetta di carta
+    c.save(); c.translate(b.x, b.y - 3); c.rotate(b.ang);
+    c.fillStyle = '#fffdf6'; c.beginPath(); c.moveTo(-30, -15); c.lineTo(30, -15); c.lineTo(18, 5); c.lineTo(-18, 5); c.fill();
+    c.fillStyle = '#ecdccb'; c.beginPath(); c.moveTo(-30, -15); c.lineTo(0, -8); c.lineTo(18, 5); c.lineTo(-18, 5); c.fill();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(0, -46); c.lineTo(0, -10); c.lineTo(-17, -15); c.fill();
+    c.fillStyle = '#f3b7a4'; c.beginPath(); c.moveTo(0, -46); c.lineTo(17, -15); c.lineTo(0, -10); c.fill();
+    c.restore();
+    c.textAlign = 'center'; c.fillStyle = '#fff8e6';
+    for (const p of scritte) { c.globalAlpha = 1 - p.t / 1.4; c.font = '400 26px Bagel, sans-serif'; c.fillText(p.s, p.x, p.y - p.t * 60); }
+    c.globalAlpha = 1;
+    // il fronte della notte
+    const nx = notte; if (nx > x0 - 400) { const g = c.createLinearGradient(nx - 60, 0, nx + 260, 0); g.addColorStop(0, 'rgba(18,14,48,.94)'); g.addColorStop(1, 'rgba(18,14,48,0)'); c.fillStyle = g; c.fillRect(x0 - 10, vista - 2000, nx + 260 - x0 + 10, 4000); }
+    c.restore();
+  },
+});
+</script>

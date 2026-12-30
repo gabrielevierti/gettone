@@ -1,0 +1,61 @@
+name: Sito
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagine
+  cancel-in-progress: false
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      # Sempre l'ultima versione del ramo: Posta e Radar chiamano questo workflow subito dopo aver salvato.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm test
+      - run: npm run controlla
+      - uses: actions/cache@v5
+        with:
+          path: .cache/immagini
+          key: immagini-${{ github.run_id }}
+          restore-keys: immagini-
+      - id: immagini
+        run: node script/copertine.mjs --web --conta >> "$GITHUB_OUTPUT"
+      - name: Raccoglie le immagini mancanti
+        if: steps.immagini.outputs.quante != '0'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node script/copertine.mjs --web
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pagine.outputs.page_url }}
+    steps:
+      - id: pagine
+        uses: actions/deploy-pages@v5

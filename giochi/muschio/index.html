@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muschio</title>
+<body>
+<script src="../_kit/kit.js"></script>
+<script>
+const { tra, limita, caso, mischia } = Kit;
+const K = Kit({
+  titolo: 'Muschio',
+  testo: 'Tocca la terra e cresce qualcosa. Ogni pianta è una nota: la lucciola passa e le suona tutte. Trascina per fare vento. Non si vince niente.',
+  tasto: 'Entra nel giardino',
+  colori: { fondo: '#1d3b3a', testo: '#f4f3dc', tasto: '#e9d77a', tastoTesto: '#23352c' },
+});
+const SCALA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], TIPI = ['felce', 'fungo', 'albero', 'soffione', 'campanula'];
+let piante, semi, vento, lucciola, stelle, semina, botT, contate;
+const terra = (x, f) => K.H * (0.6 + f * 0.3) + Math.sin(x * 0.004 + f * 9) * K.H * 0.035;
+
+function albero(rnd, prof, lung, ang) { const r = { l: lung, a: ang, f: [] }; if (prof) { const n = prof > 2 ? 2 : 2 + (rnd() > 0.5); for (let i = 0; i < n; i++) r.f.push(albero(rnd, prof - 1, lung * (0.68 + rnd() * 0.16), (i - (n - 1) / 2) * (0.6 + rnd() * 0.3) + (rnd() - 0.5) * 0.3)); } return r; }
+function pianta(x, y, tipo) {
+  const f = limita((y / K.H - 0.6) / 0.3, 0, 1), rnd = caso((x * 91 + y * 17 + piante.length * 311) | 0), u = K.H / 600;
+  tipo ??= TIPI[(rnd() * TIPI.length) | 0];
+  const nota = SCALA[limita(Math.floor((x / K.W) * SCALA.length), 0, SCALA.length - 1)], ott = tipo === 'albero' ? 0.5 : tipo === 'campanula' ? 2 : 1;
+  const p = { x, f, y: terra(x, f), tipo, g: 0, s: u * (0.6 + f * 0.75) * (0.85 + rnd() * 0.4), hz: 220 * ott * Math.pow(2, nota / 12), luce: 1, seme: rnd() * 9, tinta: rnd(), rnd: Array.from({ length: 14 }, rnd), via: 0 };
+  if (tipo === 'albero') p.ramo = albero(rnd, 4, 52, 0);
+  piante.push(p); piante.sort((a, b) => a.f - b.f); if (piante.length > 38) { const v = piante.filter((q) => !q.via)[0]; if (v) v.via = 0.01; }
+  suona(p, 0.16); if (!K.bot) contate++; return p;
+}
+const suona = (p, v) => { if (p.tipo === 'albero') { K.nota(p.hz, 1.6, 'triangle', v); K.nota(p.hz * 1.5, 1.4, 'sine', v * 0.4); } else if (p.tipo === 'fungo') { K.nota(p.hz, 0.35, 'sine', v * 1.3, 0, p.hz * 0.8); } else { K.nota(p.hz, 1.1, 'sine', v); K.nota(p.hz * 2, 0.7, 'sine', v * 0.35); } };
+
+let ux, trascinato;
+K.su.giu = (x) => { ux = x; trascinato = 0; };
+K.su.muovi = (x) => { if (!K.punta.giu || ux == null) return; const d = x - ux; ux = x; trascinato += Math.abs(d); vento += d * 0.012; };
+K.su.su = (x, y) => { if (trascinato < 14 && ux != null) semina = { x, y: Math.max(y, K.H * 0.6), da: Math.min(y, K.H * 0.55), t: 0 }; ux = null; };
+K.su.tasto = (t) => { if (t === ' ' || t === 'enter') semina = { x: K.W * Math.random(), y: K.H * (0.62 + Math.random() * 0.26), da: 0, t: 0 }; if (t === 'arrowleft') vento -= 1.6; if (t === 'arrowright') vento += 1.6; };
+K.bottone('Ricomincia il giardino', () => { piante.forEach((p) => (p.via ||= 0.01)); contate = 0; });
+
+K.gioco({
+  inizia() {
+    piante = []; semi = []; vento = 0; lucciola = { x: 0 }; semina = null; botT = 0; contate = 0; const r = caso(5); stelle = Array.from({ length: 70 }, () => [r(), r() * 0.5, r()]);
+    if (K.bot) { const q = caso(21); for (let i = 0; i < 17; i++) { const p = pianta(K.W * (0.04 + ((i * 0.618) % 1) * 0.92), K.H * (0.6 + q() * 0.29), TIPI[i % 5]); p.g = 0.55 + q() * 0.45; p.luce = 0; } }
+  },
+  passo(dt) {
+    if (K.bot && (botT += dt) > 1.7) { botT = 0; if (piante.length < 26) semina = { x: K.W * (0.05 + Math.random() * 0.9), y: K.H * (0.62 + Math.random() * 0.27), da: 0, t: 0 }; }
+    if (semina && (semina.t += dt * 2.6) >= 1) { pianta(semina.x, semina.y); semina = null; }
+    vento = limita(vento, -5, 5) * Math.pow(0.32, dt); const w = vento + Math.sin(K.t * 0.6) * 0.25;
+    for (const p of piante) { p.g = Math.min(1, p.g + dt * 0.34); p.luce = Math.max(0, p.luce - dt * 0.9); if (p.via) p.via += dt; if (p.tipo === 'soffione' && p.g === 1 && Math.abs(vento) > 1.3 && !p.volato) { p.volato = 1; for (let i = 0; i < 16; i++) semi.push({ x: p.x + Math.sin(i) * 14 * p.s, y: p.y - 98 * p.s + Math.cos(i) * 14 * p.s, v: 0.5 + p.rnd[i % 14], t: 0 }); } }
+    piante = piante.filter((p) => p.via < 1);
+    semi = semi.filter((s) => { s.t += dt; s.x += (w * 46 + 6) * s.v * dt; s.y += (Math.sin(s.t * 2 + s.v * 9) * 12 - 10) * dt; return s.t < 9 && s.x > -20 && s.x < K.W + 20; });
+    const prima = lucciola.x; lucciola.x += (K.W / 9) * dt; if (lucciola.x > K.W + 30) lucciola.x = -30; lucciola.y = K.H * 0.5 + Math.sin(K.t * 1.3) * K.H * 0.07;
+    for (const p of piante) if (prima < p.x && lucciola.x >= p.x && p.g > 0.4) { p.luce = 1; suona(p, 0.075); }
+    K.hud('', contate ? `${contate}<small>piant${contate === 1 ? 'a' : 'e'} seminat${contate === 1 ? 'a' : 'e'}</small>` : '');
+  },
+  disegna(c) {
+    const { W, H, t } = K, w = vento + Math.sin(t * 0.6) * 0.25, u = Math.min(W, H);
+    const g = c.createLinearGradient(0, 0, 0, H * 0.7); g.addColorStop(0, '#1f4a52'); g.addColorStop(0.6, '#4f8a7a'); g.addColorStop(1, '#a9c08a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#f4f3dc'; for (const [x, y, r] of stelle) { c.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 0.7 + r * 20)); c.beginPath(); c.arc(x * W, y * H, 0.7 + r * 1.4, 0, 7); c.fill(); }
+    c.globalAlpha = 1; const lx = W * 0.76, ly = H * 0.24, lr = u * 0.125; c.fillStyle = 'rgba(244,240,200,.13)'; c.beginPath(); c.arc(lx, ly, lr * 1.9, 0, 7); c.fill(); c.beginPath(); c.arc(lx, ly, lr * 1.4, 0, 7); c.fill(); c.fillStyle = '#f6efc6'; c.beginPath(); c.arc(lx, ly, lr, 0, 7); c.fill(); c.fillStyle = '#e4d9a3'; for (const [x, y, r] of [[-0.35, -0.2, 0.2], [0.25, 0.3, 0.26], [0.35, -0.35, 0.12]]) { c.beginPath(); c.arc(lx + x * lr, ly + y * lr, lr * r, 0, 7); c.fill(); }
+    const colle = (y0, a, k, f, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 16; x += 16) c.lineTo(x, H * y0 + Math.sin(x * k + f) * a * H + Math.sin(x * k * 2.3 + f) * a * 0.3 * H); c.lineTo(W, H); c.fill(); };
+    colle(0.52, 0.05, 0.005, 1, '#5d8f78'); colle(0.57, 0.035, 0.007, 4, '#447563');
+    let strato = 0; const suolo = (f, col, orlo) => { c.fillStyle = orlo; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 12; x += 12) c.lineTo(x, terra(x, f) - 3); c.lineTo(W, H); c.fill(); c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 12; x += 12) c.lineTo(x, terra(x, f) + 4); c.lineTo(W, H); c.fill(); };
+    const strati = [[0, '#35614f', '#6c9c6b'], [0.34, '#2a5144', '#5d9163'], [0.68, '#20423a', '#4c8159'], [1, '#173330', '#3d6f50']];
+    const E = (x) => 1 - Math.pow(1 - limita(x, 0, 1), 3);
+    const pianta1 = (p) => {
+      const g = E(p.g), s = p.s * (p.via ? 1 - p.via : 1), scuro = 1 - p.f * 0.22, br = p.luce; c.save(); c.translate(p.x, p.y + 4); c.scale(s, s); c.lineCap = 'round'; const M = (a) => mischia(a, '#fff6c0', br * 0.55);
+      const vv = w * 0.09 * (0.7 + p.rnd[0] * 0.6) + Math.sin(t * 1.4 + p.seme) * 0.03;
+      if (br > 0.02) { c.fillStyle = `rgba(255,240,160,${br * 0.2})`; c.beginPath(); c.arc(0, -50, 90, 0, 7); c.fill(); }
+      if (p.tipo === 'albero') {
+        const legno = M('#4b3a3f'), chioma = ['#e58f8a', '#efb06a', '#8fbf8a', '#d6a0c4'][Math.floor(p.tinta * 4)], fo = [];
+        const ramo = (r, x, y, a, liv) => { const q = limita(g * 5 - liv, 0, 1); if (!q) return; const A = a + r.a + vv * (0.5 + liv * 0.35), X = x + Math.sin(A) * r.l * q, Y = y - Math.cos(A) * r.l * q; c.strokeStyle = legno; c.lineWidth = (5 - liv) * 2.3 * (0.4 + g * 0.6); c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); if (!r.f.length || liv > 2) fo.push([X, Y, liv]); r.f.forEach((f) => ramo(f, X, Y, A, liv + 1)); };
+        ramo(p.ramo, 0, 0, 0, 0); const cr = limita(g * 5 - 3.4, 0, 1); fo.forEach(([x, y, l], i) => { c.fillStyle = M(i % 3 ? chioma : mischia(chioma, '#ffffff', 0.25)); c.beginPath(); c.arc(x, y, (l > 3 ? 11 : 15) * cr, 0, 7); c.fill(); });
+      } else if (p.tipo === 'felce') {
+        for (let k = 0; k < 7; k++) { const lato = (k - 3) / 3, l = (74 + p.rnd[k] * 34) * g; c.strokeStyle = M(k % 2 ? '#6fae72' : '#8cc47d'); let x = 0, y = 0, a = lato * 0.85 + vv; for (let i = 0; i < 11; i++) { const z = l / 11, X = x + Math.sin(a) * z, Y = y - Math.cos(a) * z; c.lineWidth = 2.6; c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); const fl = (11 - i) * 1.7 * g; c.lineWidth = 3.4; c.beginPath(); c.moveTo(X + Math.cos(a + 0.5) * fl, Y + Math.sin(a + 0.5) * fl); c.lineTo(X, Y); c.lineTo(X - Math.cos(a - 0.5) * fl, Y - Math.sin(a - 0.5) * fl); c.stroke(); x = X; y = Y; a += lato * 0.17 * g + vv * 0.12; } }
+      } else if (p.tipo === 'fungo') {
+        for (let k = 2; k >= 0; k--) { const h = (30 + p.rnd[k] * 34) * E(p.g * 1.4 - k * 0.2), x = (k - 0.8) * 24, r = (15 + p.rnd[k + 3] * 13) * E(p.g * 1.4 - 0.2 - k * 0.2), a = vv * 0.5; if (h <= 1) continue; c.save(); c.translate(x, 0); c.rotate(a); c.fillStyle = M('#f3e6c8'); c.beginPath(); c.moveTo(-r * 0.3, 0); c.quadraticCurveTo(-r * 0.14, -h * 0.6, -r * 0.2, -h); c.lineTo(r * 0.2, -h); c.quadraticCurveTo(r * 0.14, -h * 0.6, r * 0.32, 0); c.fill(); c.fillStyle = M(p.tinta > 0.5 ? '#e2664f' : '#e8a94e'); c.beginPath(); c.moveTo(-r, -h + 2); c.bezierCurveTo(-r, -h - r * 1.25, r, -h - r * 1.25, r, -h + 2); c.quadraticCurveTo(0, -h + r * 0.3, -r, -h + 2); c.fill(); c.fillStyle = 'rgba(255,248,225,.85)'; for (const [q, z, d] of [[-0.4, 0.4, 0.14], [0.2, 0.66, 0.17], [0.55, 0.26, 0.1]]) { c.beginPath(); c.arc(q * r, -h - z * r, d * r, 0, 7); c.fill(); } c.restore(); }
+      } else if (p.tipo === 'soffione') {
+        for (let k = 0; k < 2; k++) { const h = (k ? 62 : 98) * E(p.g * 1.3 - k * 0.3), x = k * 24; if (h <= 1) continue; const a = vv * 1.6 + (k ? 0.2 : -0.05), X = x + Math.sin(a) * h, Y = -Math.cos(a) * h; c.strokeStyle = M('#7fb06c'); c.lineWidth = 3; c.beginPath(); c.moveTo(x, 0); c.quadraticCurveTo(x, -h * 0.6, X, Y); c.stroke(); const r = 17 * E(p.g * 2 - 1); if (!(p.volato && !k)) { c.strokeStyle = M('#e9efdc'); c.lineWidth = 1.3; for (let i = 0; i < 18; i++) { const q = (i / 18) * 6.283; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + Math.cos(q) * r, Y + Math.sin(q) * r); c.stroke(); c.fillStyle = '#fbfdf0'; c.beginPath(); c.arc(X + Math.cos(q) * r, Y + Math.sin(q) * r, 1.9, 0, 7); c.fill(); } } c.fillStyle = '#c9a35c'; c.beginPath(); c.arc(X, Y, 3.6, 0, 7); c.fill(); }
+      } else {
+        const col = ['#a9b8f0', '#f0b3cf', '#f5e39a'][Math.floor(p.tinta * 3)]; for (let k = 0; k < 2; k++) { const lato = k ? 1 : -1, h = (84 + p.rnd[k] * 30) * E(p.g * 1.25 - k * 0.2); if (h <= 1) continue; let x = lato * 5, y = 0, a = vv * 0.6 + lato * 0.08; c.strokeStyle = M('#6ea56f'); c.lineWidth = 3; for (let i = 0; i < 9; i++) { const X = x + (Math.sin(a) * h) / 8, Y = y - (Math.cos(a) * h) / 8; c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); x = X; y = Y; a += lato * 0.24 * (i > 3 ? 1.3 : 0.4); if (i > 3) { const r = 7.5 * E(p.g * 3 - 1.6 - i * 0.1), d = vv * 2.4 + Math.sin(t * 2 + i + p.seme) * 0.1; if (r > 0.5) { c.save(); c.translate(x, y + 2); c.rotate(-d); c.fillStyle = M(col); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-r * 1.1, r * 0.3, -r * 0.7, r * 1.6, -r * 1.2, r * 2); c.lineTo(0, r * 1.75); c.lineTo(r * 1.2, r * 2); c.bezierCurveTo(r * 0.7, r * 1.6, r * 1.1, r * 0.3, 0, 0); c.fill(); c.restore(); } } } }
+      }
+      c.restore();
+    };
+    for (const [f, col, orlo] of strati) { for (const p of piante) if (p.f >= strato && p.f < f) pianta1(p); suolo(f, col, orlo); strato = f; } for (const p of piante) if (p.f >= 1) pianta1(p);
+    c.fillStyle = '#fbfdf0'; for (const s of semi) { c.globalAlpha = Math.min(1, (9 - s.t) / 2); c.beginPath(); c.arc(s.x, s.y, 2.2, 0, 7); c.fill(); c.fillRect(s.x - 0.4, s.y, 0.9, 7); } c.globalAlpha = 1;
+    if (semina) { const y = tra(semina.da, semina.y, semina.t * semina.t); c.fillStyle = '#fff3b0'; c.beginPath(); c.arc(semina.x, y, 4, 0, 7); c.fill(); }
+    const { x, y } = lucciola; for (const [r, a] of [[u * 0.09, 0.1], [u * 0.045, 0.22], [u * 0.018, 0.5]]) { c.fillStyle = `rgba(255,240,140,${a})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } c.fillStyle = '#fffbe0'; c.beginPath(); c.arc(x, y, u * 0.008, 0, 7); c.fill();
+  },
+});
+</script>

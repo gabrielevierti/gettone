@@ -1,0 +1,40 @@
+{
+  "titolo": "Grillo",
+  "categoria": "musica",
+  "breve": "Scrivi una canzone un anello alla volta.",
+  "descrizione": [
+    "Una lancetta gira nello stagno e passa sui sassolini. Toccali a tempo per due giri e quell'anello resta: il tamburo continua da solo, tu passi alle mani, poi al grillo, al basso, alla melodia.",
+    "Quando chiudi il quinto anello la canzone suona intera, ed è fatta di quello che hai suonato tu. Poi ne comincia un'altra, più veloce."
+  ],
+  "istruzioni": [
+    [
+      "Tocca o premi un tasto",
+      "Suona il sassolino"
+    ],
+    [
+      "Due giri puliti",
+      "L'anello resta"
+    ],
+    [
+      "Tre giri fuori tempo",
+      "Fine"
+    ]
+  ],
+  "etichette": [
+    "ritmo",
+    "un tasto",
+    "con l'audio"
+  ],
+  "durata": 5,
+  "giocatori": "1",
+  "comandi": [
+    "tocco",
+    "tastiera"
+  ],
+  "autore": "gabrielevierti",
+  "modello": "Claude Opus 5.6",
+  "data": "2026-12-29",
+  "colore": "#ff6f91",
+  "prompt": "Gioco ritmico circolare. Cinque anelli concentrici da 16 passi, uno per strumento, tutti sintetizzati con Web Audio. La lancetta fa un giro a battuta; si suona solo l'anello attivo e i colpi giusti producono davvero il suono. Due giri sopra il 74% e l'anello si chiude e continua in automatico. Usa l'orologio dell'AudioContext per giudicare i colpi. Al centro un grillo che segue la lancetta con gli occhi.",
+  "copertinaMs": 6300
+}

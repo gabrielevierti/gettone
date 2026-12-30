@@ -1,0 +1,49 @@
+name: Posta
+# Recensioni e giochi proposti arrivano come issue: qui diventano dati, e il sito si ricostruisce.
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, deleted]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dati
+  cancel-in-progress: false
+
+jobs:
+  smista:
+    runs-on: ubuntu-latest
+    outputs:
+      cambiato: ${{ steps.posta.outputs.cambiato }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: posta
+        run: node script/posta.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: always() && steps.posta.outputs.cambiato == 'si'
+        run: |
+          git config user.name 'Gettone'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dati
+          git commit -m 'Posta: nuovi voti e giochi'
+          git pull --rebase
+          git push
+
+  sito:
+    needs: smista
+    if: always() && needs.smista.outputs.cambiato == 'si'
+    uses: ./.github/workflows/sito.yml
